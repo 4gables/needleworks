@@ -88,7 +88,15 @@ const ev = async (expr) => {
   let t; const late = new Promise((_, j) => { t = setTimeout(async () => {
     // (is the page's thread stuck, or did a promise just never settle?)
     const probe = await Promise.race([s.send("Runtime.evaluate", { expression: "location.href", returnByValue: true }).then((r) => `page answers, at ${r.result.value}`), new Promise((r) => setTimeout(() => r("page frozen: its thread doesn't answer"), 5000))]);
-    j(new Error(`eval took over ${EVAL_MS / 1000} s (${probe}): ${expr.replace(/\s+/g, " ").slice(0, 160)}`)); }, EVAL_MS); });
+    // (frozen: the debugger can still pause it, and where it is stuck is the finding)
+    let where = "";
+    if (probe.startsWith("page frozen")) try {
+      await s.send("Debugger.enable"); const stop = new Promise((r) => { const k = setInterval(() => { const e = s.events.find((v) => v.method === "Debugger.paused"); if (e) { clearInterval(k); r(e); } }, 100); setTimeout(() => { clearInterval(k); r(null); }, 5000); });
+      await s.send("Debugger.pause"); const e = await stop;
+      if (e) where = " stuck in: " + e.params.callFrames.slice(0, 12).map((f) => `${f.functionName || "(anon)"} ${f.url.split("/").slice(-2).join("/")}:${f.location.lineNumber + 1}`).join(" < ");
+      await s.send("Debugger.resume").catch(() => {});
+    } catch {}
+    j(new Error(`eval took over ${EVAL_MS / 1000} s (${probe})${where}: ${expr.replace(/\s+/g, " ").slice(0, 160)}`)); }, EVAL_MS); });
   const r = await Promise.race([s.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true, userGesture: true }), late]).finally(() => clearTimeout(t));
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
   return r.result.value;
