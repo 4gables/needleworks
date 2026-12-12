@@ -81,8 +81,15 @@ async function session() {
 const s = await session();
 await s.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: path.join(path.resolve(args[0]), "downloads") }).catch(() => {});
 await s.send("Page.enable"); await s.send("Runtime.enable");
+// (an eval whose promise never settles, a page that navigated or hung mid-step, held the caller's request past Node's
+// 300 s header limit: the test died "fetch failed" with nothing said of which step. Now it's an error that says so)
+const EVAL_MS = 240000;
 const ev = async (expr) => {
-  const r = await s.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true, userGesture: true });
+  let t; const late = new Promise((_, j) => { t = setTimeout(async () => {
+    // (is the page's thread stuck, or did a promise just never settle?)
+    const probe = await Promise.race([s.send("Runtime.evaluate", { expression: "location.href", returnByValue: true }).then((r) => `page answers, at ${r.result.value}`), new Promise((r) => setTimeout(() => r("page frozen: its thread doesn't answer"), 5000))]);
+    j(new Error(`eval took over ${EVAL_MS / 1000} s (${probe}): ${expr.replace(/\s+/g, " ").slice(0, 160)}`)); }, EVAL_MS); });
+  const r = await Promise.race([s.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true, userGesture: true }), late]).finally(() => clearTimeout(t));
   if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
   return r.result.value;
 };
