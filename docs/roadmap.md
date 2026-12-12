@@ -436,7 +436,7 @@ bunched at each inner corner of a K. Then: open the site to other people without
 - [x] **S6-A2 Choose what is sewn**: a tap leaves a sewn part of a picture empty or sews the fabric's colour
   (pictures.md `applyAreas`). A see-through picture is sewn exactly as cut out already.
 - [x] **S6-A3 Mitred corners**: a picture outline's sharp corner as two straight legs (stitch-model.md "Satin").
-- [ ] **S6-A4 Sewn proof**: the owner sews the cougar and the K again (v39 or later), and the ladder
+- [ ] **S6-A4 Sewn proof** (the ladder is in T5's sew folder): the owner sews the cougar and the K again (v39 or later), and the ladder
   (`node tests/ladder.mjs OUT.pes`: four 22 mm squares at rows 0.4 / 0.3 / 0.25 / 0.2 mm, a line above the 0.4 one)
   if the cover is still in question.
 - [x] **S6-A5 Picture clean-up tools** (v40): Rub out and Join two colours in "Choose what is sewn", Crop beside
@@ -513,9 +513,17 @@ The cause, named in 2026-11-13 and parked: we stitch from pixel edges. ZigZag tr
   bake-off 7 of 10 ours (6 of 9 without the derby, where Ink/Stitch wrote an error marker), held-out 4 of 6. All
   16 Ink/Stitch files fail the PE900 checker (density to 59, tiny to 25 %). Its wins: the BYU Y, the cougar (cleaner
   edges, no travel lines), the letter sheet, the badge and the crest (small text): the same two causes as ZigZag's wins.
-- [ ] **T3 Edges**: fill rows end on the smooth outline at v39's cover; no serration.
-- [ ] **T4 Words**: lettering read from a picture re-set by the lettering engine.
+  Parked 2026-12 until T5: another screen-judged pass is what AGENTS.md "Judging quality" warns against (nothing sewn
+  since v39), and the jury's ZigZag files and tools are gone (ZigZag's renders and the sources stay on the private
+  bake-off page). The sew set is made instead (T5).
+- [ ] **T3 Edges**: fill rows end on the smooth outline at v39's cover; no serration. Parked with T2.
+- [x] **T4 Words**, closed 2026-12: the tracer's satin strokes already sew small lettering as v50's columns do;
+  re-setting read lettering in a font is a guess at the font, worth trying only if T5 shows the strokes losing.
 - [ ] **T5 Sewn**: the owner sews ours and ZigZag's of two logos; that result overrides every screen judgment.
+  Ready 2026-12-12: the owner's Desktop folder needleworks-sew-test (not in the repo): the ladder, and the cougar,
+  BYU Y, Louisville L and Louisville School of Medicine logo at 90 mm, each as the app sews it (v52) and as the
+  tracer does, with a README of what to compare. Every file passes pe900_check. ZigZag's files can't be in it (its
+  PEC design box is wrong for a PE900, T1). The result decides whether the tracer goes into the app.
 
 ## Verdict
 Strong, and kept: the machine layer (locked writer, PEC box, palette, locks, the 5 mm loose-thread rule, 24 hits
