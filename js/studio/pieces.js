@@ -443,9 +443,11 @@ function textRows(p, fab = "cotton") {
     const l = letters(lines.join(" "), p.font, p.size, style, sp, joined, true, f, asRead);
     return [{ parts: p.shape === "wave" ? wave(l.parts.map(([q, ...r]) => [q.map(([x, y]) => [x, y - mid]), ...r]), p) : bridge(l.parts, p), satinW: l.satinW, xh: l.xh }];
   }
-  // straight: one size for every line (scaled to the first line's x-height), baselines `leading` x size apart
+  // straight: one size for every line (the font's capital height the first line's), baselines `leading` x size apart.
+  // (Scaled by x-height, a line with no small letters measured its capitals against the first line's x-height:
+  // "2026" under "Made with love" came out a third smaller, and "made by mom" under "LOVE" a third bigger.)
   let ls = lines.map((t, i) => letters(t, p.font, p.size, style, sp, kerns[i], true, null, asRead));
-  if (ls.length > 1) ls = ls.map((l, i) => (i && l.xh ? letters(lines[i], p.font, (p.size * ls[0].xh) / l.xh, style, sp, kerns[i], true, null, asRead) : l));
+  if (ls.length > 1) ls = ls.map((l, i) => (i && l.cap && ls[0].cap ? letters(lines[i], p.font, (p.size * ls[0].cap) / l.cap, style, sp, kerns[i], true, null, asRead) : l));
   ls = ls.filter((l) => l.parts.length);
   if (!ls.length) return [];
   // Baselines `leading` x size apart, and the ink of one line at least half an x-height (a quarter of the size at most:

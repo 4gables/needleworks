@@ -132,7 +132,8 @@ export function renderWord(text, family, { leadIn = 0, tail = 0, join = true, de
   const asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
   const xh = mx.actualBoundingBoxAscent + mx.actualBoundingBoxDescent;
   // height of the bulk of the letters: the x-height, or the capitals for an all-caps name
-  const mid = /\p{Ll}/u.test(text) ? xh : probe.measureText("H").actualBoundingBoxAscent;
+  // (`cap`: the font's capital height, the same for every line of one font and size, whatever its letters)
+  const cap = probe.measureText("H").actualBoundingBoxAscent, mid = /\p{Ll}/u.test(text) ? xh : cap;
   const pad = Math.ceil(PX * (0.2 + leadIn + tail));
   const w = Math.ceil(inkR - inkL + hi - lo + 2 * pad), h = Math.ceil(asc + desc + PX);
   const ox = pad - inkL - lo, baseline = PX / 2 + asc;
@@ -228,10 +229,10 @@ export function renderWord(text, family, { leadIn = 0, tail = 0, join = true, de
       span[1] = p0[0];
     }
   }
-  if (!drew) return { mask, stroke, baseline, xh, mid, span, sk };
+  if (!drew) return { mask, stroke, baseline, xh, mid, cap, span, sk };
   const out = maskOf(ctx, w, h);
   if (shaved) { for (const k of shaved.cut) out.data[k] = 0; for (const k of shaved.add) out.data[k] = 1; }   // (kept apart from what was drawn on too)
-  return { mask: out, stroke, baseline, xh, mid, span };
+  return { mask: out, stroke, baseline, xh, mid, cap, span };
 }
 
 // opts.tongues: keep short dead ends that reach well out of their stroke, a fifth of the x-height or more (`skeletonEdges`;
