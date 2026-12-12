@@ -40,7 +40,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   fs.rmSync(out, { recursive: true, force: true });
   const put = (f, data) => { const to = path.join(out, f); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, data); };
   for (const [f, src] of seen) put(f, f === "js/api.js" ? src.replace(/export const API = "[^"]*";/, `export const API = ${JSON.stringify(api.replace(/\/$/, ""))};`) : src);
-  for (const f of ["css/app.css", "manifest.webmanifest", "LICENSE", "THIRD_PARTY_NOTICES.md", "privacy.html", ...fs.readdirSync("fonts").map((f) => `fonts/${f}`), ...fs.readdirSync("assets").map((f) => `assets/${f}`)]) put(f, fs.readFileSync(f));
+  for (const f of ["css/app.css", "manifest.webmanifest", "LICENSE", "THIRD_PARTY_NOTICES.md", "privacy.html", ...fs.readdirSync("fonts").map((f) => `fonts/${f}`), ...fs.readdirSync("assets").map((f) => `assets/${f}`)].filter((f) => fs.statSync(f).isFile())) put(f, fs.readFileSync(f));   // (files only: assets/guide/ is guide.html's, a page the app doesn't link to, and the build stopped on it from v51)
   // the first screen's modules: js/app.js and what it imports at once (tests/sw.test.mjs)
   const first = new Set(), walk = (f) => { if (first.has(f) || !seen.has(f)) return; first.add(f); for (const m of seen.get(f).matchAll(/^(?:import|export) (?:[^"]*? from )?"([^"]+)";/gm)) walk(path.posix.normalize(path.posix.join(path.posix.dirname(f), m[1]))); };
   walk("js/app.js");
