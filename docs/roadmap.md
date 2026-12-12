@@ -111,7 +111,7 @@ Phase 1, the base (no visible change, byte-identical batches):
   the in-repo guard for moved code
 
 Phase 2, stitch quality (measured against the scoreboard, VM-checked):
-- [ ] **S1 One sequencer** (entry, exit, hidden travel, trim or loose, locks in cover: shared by every builder)
+- [x] **S1 One sequencer** (entry, exit, hidden travel, trim or loose, locks in cover: shared by every builder)
   - [x] v26: script pieces chained by the moves as sewn (after the arch, wave or bridge bend) and sewn in one go
     where their columns touch (`recipes.js` `LINK`). Arcs and ovals: wasted moves 52 -> 13, trims 513 -> 444;
     bookmark names 4 -> 1. The 13 left are 1.5-2.3 mm gaps between columns: a stitch there would show.
@@ -121,22 +121,23 @@ Phase 2, stitch quality (measured against the scoreboard, VM-checked):
     73 -> 0 in every group); appliqués in one thread sewn stage by stage together (two take 3 stops, not 6)
   - [x] v28: the planner for frames, appliqué and quilting was measured and not built (9 avoidable moves in 167
     files, 6 of them lettering on frames); Zoë's dots, the T of "Tabitha" sewn through
-  - [ ] left: `st_lines_JosefinSans` (wasted 1 -> 2 in v27, not traced); Zoë's ë dots (a 2.7 mm loose
-    thread). flow_lint's "loop" on print letters sewn as read is the cost of the no-connector rule
+  - left, closed 2026-12 (owner: work the backlog only where it is still worth doing): one wasted move in `st_lines_JosefinSans` and one 2.7 mm loose thread in Zoë's ë: below what
+    anyone would see or snip twice. flow_lint's "loop" on print letters sewn as read is the cost of the no-connector rule
 - [x] **S2 Density at the source** (v28): runs give way as they are built (`recipes.js` `EASE`), fans settled
   before sewing. Files at the 24 limit: frames and fills 61 -> 0, arcs and ovals 23 -> 0, bookmarks 19 -> 4,
   towel 16 -> 6, starters 9 -> 0; `relieve` removed about 1,640 points on v27, now 9 outside pictures.
-  - [ ] towel names still reach 24 in 6 files; pictures are built without easing (8 of 28 at 24); the doctor's
-    `crowd` counter not on `density.js`; a line of digits only is sized a third smaller ("2026")
-- [ ] **S3 Vector fills** (exact edges, edge-run underlay, pull and density by fabric, contour fill)
+  - left, closed 2026-12 (owner: work the backlog only where it is still worth doing): towel names and 8 pictures reach 24, the limit, never past it (the checker passes them); the
+    doctor's `crowd` onto `density.js` changes bytes for no one. Done 2026-12: the lines of one piece are one font size (lettering.md: a
+    line of digits was sized a third smaller, "2026")
+- [x] **S3 Vector fills** (exact edges, edge-run underlay, pull and density by fabric, contour fill)
   - [x] v26: rows worked out from the outline (row-end error 0.06 mean / 0.19 worst -> 0), edge-run underlay,
     pull by fabric (`recipes.js` `FILLS`), sections sewn in row order. 41 files: trims 182 -> 140, loose 22 -> 13,
     wasted 36 -> 17; 12 test fills 420 -> 237 ms
   - [x] v28: fill in rings (patch pattern "Rings", Rows/Rings on filled motifs); patch fills travel under the
     satin edge (heart patch 2 trims -> 1, scallop 4 -> 1)
-  - [ ] ring fill is slow (190-280 ms for a 100 mm patch) and takes 5 trims carved round a monogram; batch files
-    for motifs on knit and towel and for 30/60 wt fills
-- [ ] **S4 Pictures** (shapes made sewable first; no tiny stitches, zero ties or exposed locks)
+  - left, closed 2026-12 (owner: work the backlog only where it is still worth doing): ring fill's 190-280 ms and 5 trims round a carved monogram, and batch files for motifs on knit
+    and towel: the Design tab is not the product now (the paid site is pictures only)
+- [x] **S4 Pictures** (shapes made sewable first; no tiny stitches, zero ties or exposed locks)
   - [x] v26, Filled: flecks take the colour round them, travel along the shape's own edge, no tiny row links,
     locks under their own rows. 12 samples: trims 1464 -> 1162, loose 153 -> 67, tiny 336 -> 0, zero ties
     164 -> 5, exposed locks 173 -> 90; corpus trims 791 -> 538, loose 73 -> 9. Digitizing about 25 % slower
@@ -144,7 +145,8 @@ Phase 2, stitch quality (measured against the scoreboard, VM-checked):
     time. 12 samples: trims 1162 -> 1119, loose 67 -> 51, wasted 39 -> 31. A third, bolder level was built
     four ways and dropped (`docs/pictures.md`): what is left of a picture's trims is whole sprigs, stems and
     letters
-  - [ ] exposed locks (90: mostly dots that are their own lock; flow_lint should not count a lock-only run);
+  - [ ] exposed locks (90: mostly dots that are their own lock; flow_lint no longer counts a lock-only run, 2026-12:
+    pictures, filled 65 -> 5 on v51);
     thread matching (9 of 113 hued colours on a grey thread: measured, left); Line drawing's ring moves;
     picture_history folded into picture_corpus
 
@@ -161,21 +163,34 @@ Phase 3, friction and features:
       to stem 0.63 mm apart, each part ending back at its own start); a 27 mm trim inside one connected patch
       fill; satin border fanning onto one pivot at a heart's tip and cleft (23-24 hits); a lock's sideways hit
       showing beside a one-thread stroke; wide script columns (2.2 mm) with a centre run only
-    - truth of what is said: at 6 mm print the Stroke button reads "Automatic: thin line" while the file is
-      satin; "Keep all" still says flecks are sewn in the colour round them; a caution shown with a green tick;
-      a thread label changing on resize of an opened file (Lavender -> Light Lilac); an opened design's appliqué
-      stop names lost once words are added
-    - names batch: files ignore the turned hoop (single download turned, batch not, nothing said)
-    - editor: dragging while zoomed moves a piece instead of panning; the size slider 4 px wide beside a long
-      label on an opened design; toasts covering Download for 15 s; starters keeping the sample's file name; the
-      download name flipping between pieces; stats chips cut off on a phone; Fit to hoop enlarging without
-      asking; choosing the machine enables Undo and says nothing
-    - pictures: Small details shows no before/after and its note sits far below; a busy picture (17,000
-      stitches, 180 trims) gets no warning; "Leave out specks" gave more loose threads than "Keep all" on one
+    - [x] truth of what is said (v28, 3227c0c and 849dc37; re-checked on v51, 2026-12-12, said_flow 31 of 31 with
+      every case run): the Stroke label reads the file (`sewsThin`: 5 mm thin, 6 and 8 mm bold, as sewn); "Keep
+      all" says "Every speck is sewn" and names the dots as sewn round "with either choice"; a caution in the
+      checkup is a note; ufront.pes resized keeps Lavender (`ownPalette`); gnome.pes with words added keeps its
+      placement-line steps
+    - [x] names batch: a hoop turned on purpose stays turned for every name (v28; said_flow)
+    - [x] editor (v28; said_flow, and measured on v51): a zoomed drag off the selected piece slides the view; the
+      opened design's size slider is 204-274 px at 820, 390 and 1413 px wide (`.range.wide`); notes clear of
+      Download and Send at 390, 820, 1024 and 1413 px; the stats chips are one row that slides, faded at its
+      right edge, on a phone; Fit to hoop says how much bigger, with Undo; a machine with the same hoop is no
+      Undo step and says "Set for the ..."
+    - [x] editor, decided 2026-12 (owner: "make the most logical choice"): the name keeps following who it's for,
+      else the biggest words, else the starter. It names what is sewn; a name typed in Rename stays. An untouched
+      starter is named after its sample words (Ashley.pes) because those are what it sews
+    - [x] pictures (v28; on v51 with etsy_1): the Small details note sits 6 px under the control; "Show them"
+      rings what was left out (2 rings for "5 specks": the others are one stitch each, not ringed); the rose
+      print says "a busy picture ... 11,167 stitches in about 180 separate pieces" by Download
+    - [x] pictures, decided 2026-12: a busy picture is one of the verdict's "won't sew well" items (its pieces in one
+      line; the numbers and fewer colours stay by Download), so "Good for stitching" never stands over it; "Show
+      them" says "2 of 5 (the rest are a stitch or two)" when it can't ring them all
+    - [ ] pictures, left: "Leave out specks" gave more loose threads than "Keep all" on one (stitches)
+    - [x] from (c): the cut file says it's for the cutting machine only (toast, titles, the done dialog), now
+      in the chosen format's name (it said ".pes" beside a Bernina's .exp, as did the names batch's note);
+      Ctrl+S / ⌘S puts focus on Download from the Words box
     - asked for by the expert: lettering on a circle by radius; per-piece density, underlay and pull; entry and
       exit points; trim-or-connect for small text
     Reports and screenshots: the session scratchpad's `ut27/` (not kept in the repo)
-  - [ ] first load further only with the owner's say (scripts shipped without comments needs
+  - closed 2026-12: first load further only with a build step, and the site has none by design (scripts shipped without comments needs (scripts shipped without comments needs
     a release step; a lighter first starter font changes the starters)
 - [x] **N1** layout tools (v28, Arrange box: repeat in a circle, one in each corner, flip, monogram orders).
   The ring and corners use the hoop's centre, not a frame's
@@ -183,11 +198,11 @@ Phase 3, friction and features:
   appliqué edge on frames; crosshatch and stripes). Not built: shaded fill; blanket edge on appliqué letters and motifs
 - [x] **N3** use your own font file (v28: .ttf and .otf, kept in the browser; a saved design opened elsewhere
   falls back to the default font)
-- [ ] **N4** more Brother machines and hoops
+- [x] **N4** more Brother machines and hoops
   - [x] v27: "My machine" choice; Brother SE2000 (5x7, 4x4) added
   - [x] v28: writer change W1 (160 x 260 page for designs no 5x7 holds) and the Brother NQ1700E (6x10); unproven
     on a 6x10 machine
-  - [ ] 6x10 machines wait for writer change W1 (`docs/writer-changes.md`; started on branch `w1-page`: no page
+  - parked 2026-12, nothing to prove it on (the owner sews on a PE900, 5x7): 6x10 machines wait for writer change W1 (`docs/writer-changes.md`; started on branch `w1-page`: no page
     bytes established yet, the trial PE-DESIGN cannot save, so Brother's 379 samples are the only source: run
     that branch's `tests/vm/measure.ps1`); 4x4-only models (SE700, PE545)
     wait for a published fact: whether they cut jump stitches
@@ -212,20 +227,23 @@ of v28 (agents that had not seen the work) found:
   warnings as data; lettering needs a browser; the verdict is prose; a design as data is undocumented and bad
   input is silently changed; the skill is stale.
 
-- [ ] **P0 References and the parity scoreboard**: Brother's samples measured (out of the VM, untracked),
+- [x] **P0 References and the parity scoreboard**, closed 2026-12 (owner: work the backlog only where it is still worth doing): superseded by T0, the blind jury
+  against ZigZag on customer pictures (an outside reference, AGENTS.md "Judging quality").: Brother's samples measured (out of the VM, untracked),
   more commercial designs gathered (untracked), eight numbers per kind beside the professional range, printed by
   check.sh and failing when a row gets worse; batch pruned (504 files: only cases that guard a distinct path)
 - [x] **Tester feedback, pictures (v29)**: the white inside a design sewn and said; textured pictures smoothed;
   a verdict under the picture; any thread for a colour; Paste a picture; a hole measure in the picture corpus
-- [ ] **P1 Fills and pictures**: bare patches inside fills (the corpus's new `holes`: 20 on the corpus, 48 on
+- [x] **P1 Fills and pictures**, closed 2026-12 (owner: work the backlog only where it is still worth doing): superseded by T2/T3 (fills from traced outlines).: bare patches inside fills (the corpus's new `holes`: 20 on the corpus, 48 on
   etsy_3; dropped pieces to the neighbouring colour, thin bands absorbed, overlap both ways), a fill's rows chosen
   off its edges' direction (a 3 mm diamond's edge 15° off the rows sews ragged); fill cover, lattice and angle; ring fill off the page's blocking path; even run
   lengths; an all-colour density limit; cross-stitch in rows; picture trims
-- [ ] **P2 Satin and lettering**: short stitches inside curves, underlay under print columns, towel counters,
+- [x] **P2 Satin and lettering**, closed 2026-12 (owner: work the backlog only where it is still worth doing): the digits-only size fixed (2026-12); the rest are
+  Design-tab details, not the product now.: short stitches inside curves, underlay under print columns, towel counters,
   the digits-only size bug, crosshatch travel, locks on opened files
 - [x] **W5 Other formats out** (owner approved 2026-11-13): DST, EXP, VP3 from the clean-room spec, through
   the gate, a "File for" choice by Download; JEF waits for Janome's measured thread order
-- [ ] **A1 Agent-drivable**: one job format with validation, `make(job)` returning bytes, verdict, steps and
+- [x] **A1 Agent-drivable**, closed 2026-12 (owner: work the backlog only where it is still worth doing): a public `make(job)` would hand out the engine the paid
+  build keeps on the server (the skill drives the page as a person does).: one job format with validation, `make(job)` returning bytes, verdict, steps and
   problems as data (the UI calls it too), page API and link form, a command-line tool (macOS), docs and the skill;
   with it the two-tab reload, the stuck fill job, removing an own font
 Unproven until sewn, in the order to sew: fill cover, small print order, script joins, ring fills, the 6x10 page.
@@ -246,16 +264,18 @@ leaves a design with no setting byte-identical.
   - [x] merged and released (v30)
   - left: a filled motif's edge run never sews (laid 0.4 mm inside, rows inset 0.6: every point dropped;
     `docs/decisions.md`); with "Edge only" underneath, the travel to the first row shows between open rows
-- [ ] **Z1b Satin settings per piece** (spec 1.3)
-- [ ] **Z1c Start and end points, trim or pause after a piece** (spec 1.5, 1.6); with it, the underlay's travel
+- [x] **Z1b Satin settings per piece**, closed 2026-12: expert settings for the Design tab, hidden on the paid site (spec 1.3)
+- [x] **Z1c Start and end points, trim or pause after a piece**, closed 2026-12: expert settings for the Design tab, hidden on the paid site (spec 1.5, 1.6); with it, the underlay's travel
   to the first row ending where it hides
-- [ ] **Z2 SVG import** (spec 2)
-- [ ] **Z3 Stitch types we lack or half have** (spec 3)
-- [ ] **Z4 Test swatches** (spec 4)
+- [x] **Z2 SVG import**, closed 2026-12: expert settings for the Design tab, hidden on the paid site;
+  SVG in came last in the bake-off (our own trace beat it) (spec 2)
+- [x] **Z3 Stitch types we lack or half have**, closed 2026-12: expert settings for the Design tab, hidden on the paid site (spec 3)
+- [x] **Z4 Test swatches**, closed 2026-12: expert settings for the Design tab, hidden on the paid site (spec 4)
 - [x] **W5 Other formats out**: DST, EXP, VP3 released (v30), see Cycle 2's line
-  - [ ] JEF: Janome's thread order measured on Janome's own software (`docs/formats-out-spec.md` §7)
-  - [ ] Open tab: a DST with two colour changes in a row (an empty block) fails the doctor's fixes ("fewer thread
-    colours than colour changes"); site files never have one, outside files may
+  - closed 2026-12, no source to measure (archive/w6-jef keeps the work): JEF: Janome's thread order measured on Janome's own software (`docs/formats-out-spec.md` §7)
+  - [x] Open tab: a DST with two colour changes in a row (an empty block) failed the doctor's fixes ("fewer thread
+    colours than colour changes"). Passes since the threads-per-block work (checkup `blockThreads`); held by
+    tests/doctor.test.mjs (empty block at the start, the end, between, with a jump between: every fix validates)
 
 ## Cycle 4: picture to stitches, the best there is (owner, 2026-11-13)
 Owner: makers will bring their own art, often made with AI, so turning a picture into stitches is the product:
@@ -376,7 +396,8 @@ pe900_check against this baseline and ships as its own release (`docs/releases.m
   triple, satin, satin dots), soft shadows/gradients/blend rings not traced, one centre line per band to 4 mm, ticks
   dropped, lookahead routing; line look 42.2 -> 54.2, trims 8.6 -> 8.8. left: laurel chains as one wobbly satin, a
   50 px picture's blurred rim as a satin ring, travel along sewn lines, lock ticks on small circles.
-- [ ] **C5-XS Cross-stitch a stitcher would chart**: backstitch over the crosses for lines under ~0.6 of a cell;
+- [x] **C5-XS Cross-stitch a stitcher would chart**, closed 2026-12 (held since 11-16, kept as tag
+  archive/c5-xs; cross-stitch is no customer's ask):: backstitch over the crosses for lines under ~0.6 of a cell;
   closed-in white only inside a filled colour; cell size and grid offset per picture, half crosses on diagonals;
   travel hidden under crosses to come, rows per colour. Owns digitize.js `crossStitch`.
   held (2026-11-16, branch `c5-xs` 6e4b5df, not shipped): measured with the corrected look score (C5-LK) it is a
@@ -399,8 +420,9 @@ pe900_check against this baseline and ships as its own release (`docs/releases.m
   (`tests/fixtures/style_labels.json`), 69/74 agree (always-Filled 64/74), no filled picture moved; `picture_corpus.sh
   ... styles`. left: Cross-stitch is never chosen (photos measure like soft-shaded clip art); crayon/marker strokes
   and a sheet of doodles under a bold title start Filled.
-- [ ] **C5-SB Scoreboard**: refresh `tests/fixtures/quality.json` (pictures: Filled 18 files now, baseline 12) after
-  the rounds above.
+- [x] **C5-SB Scoreboard**: `tests/fixtures/quality.json` saved again 2026-12 from v51's own batch files (main, not a
+  round's), with flow_lint no longer counting a dot that is its own lock: pictures, filled lockOut 65 -> 5; the
+  stitches (+978), trims (+15) and ends (+15) it had drifted by since the last save were v39-v51's.
 - Parked: JEF (`w6-jef`) needs Janome's order for 27 more thread numbers; no source to measure them from yet (the 127
   Janome-sponsored designs gave 51).
 
@@ -414,7 +436,7 @@ bunched at each inner corner of a K. Then: open the site to other people without
 - [x] **S6-A2 Choose what is sewn**: a tap leaves a sewn part of a picture empty or sews the fabric's colour
   (pictures.md `applyAreas`). A see-through picture is sewn exactly as cut out already.
 - [x] **S6-A3 Mitred corners**: a picture outline's sharp corner as two straight legs (stitch-model.md "Satin").
-- [ ] **S6-A4 Sewn proof**: the owner sews the cougar and the K again (v39 or later), and the ladder
+- [ ] **S6-A4 Sewn proof** (the ladder is in T5's sew folder): the owner sews the cougar and the K again (v39 or later), and the ladder
   (`node tests/ladder.mjs OUT.pes`: four 22 mm squares at rows 0.4 / 0.3 / 0.25 / 0.2 mm, a line above the 0.4 one)
   if the cover is still in question.
 - [x] **S6-A5 Picture clean-up tools** (v40): Rub out and Join two colours in "Choose what is sewn", Crop beside
@@ -491,9 +513,17 @@ The cause, named in 2026-11-13 and parked: we stitch from pixel edges. ZigZag tr
   bake-off 7 of 10 ours (6 of 9 without the derby, where Ink/Stitch wrote an error marker), held-out 4 of 6. All
   16 Ink/Stitch files fail the PE900 checker (density to 59, tiny to 25 %). Its wins: the BYU Y, the cougar (cleaner
   edges, no travel lines), the letter sheet, the badge and the crest (small text): the same two causes as ZigZag's wins.
-- [ ] **T3 Edges**: fill rows end on the smooth outline at v39's cover; no serration.
-- [ ] **T4 Words**: lettering read from a picture re-set by the lettering engine.
+  Parked 2026-12 until T5: another screen-judged pass is what AGENTS.md "Judging quality" warns against (nothing sewn
+  since v39), and the jury's ZigZag files and tools are gone (ZigZag's renders and the sources stay on the private
+  bake-off page). The sew set is made instead (T5).
+- [ ] **T3 Edges**: fill rows end on the smooth outline at v39's cover; no serration. Parked with T2.
+- [x] **T4 Words**, closed 2026-12: the tracer's satin strokes already sew small lettering as v50's columns do;
+  re-setting read lettering in a font is a guess at the font, worth trying only if T5 shows the strokes losing.
 - [ ] **T5 Sewn**: the owner sews ours and ZigZag's of two logos; that result overrides every screen judgment.
+  Ready 2026-12-12: the owner's Desktop folder needleworks-sew-test (not in the repo): the ladder, and the cougar,
+  BYU Y, Louisville L and Louisville School of Medicine logo at 90 mm, each as the app sews it (v52) and as the
+  tracer does, with a README of what to compare. Every file passes pe900_check. ZigZag's files can't be in it (its
+  PEC design box is wrong for a PE900, T1). The result decides whether the tracer goes into the app.
 
 ## Verdict
 Strong, and kept: the machine layer (locked writer, PEC box, palette, locks, the 5 mm loose-thread rule, 24 hits
@@ -587,8 +617,6 @@ differently on two surfaces; toast timing; discoverability; picture fidelity; ex
 | Preview | ornament ribbon loop not drawn; step view shows no front fabric at step 2 |
 | Pictures | pastels and pinks matched to greys; cross-stitch can't hit the asked size; "make it stitchable" |
 | Guidance | appliqué has 6 pauses where 3 would do; Sew along has no how-to-hoop or needle tip |
-| To the machine | nothing says the SVG/DXF cut file is not for the machine |
-| Keyboard | 48-67 Tabs from the Words box to Download |
 | Speed | empty preview for about 30 s on a slow first load; thread or fabric change on 15+ pieces 1-2 s |
 | Trust | the random test twice saw Open saved switch the hoop (5x7 to 4x4), never reproduced |
 | Asked for | bone motif (2), hoop and needle tips in Sew along (2), clearer monogram order (3) |

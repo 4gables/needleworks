@@ -704,7 +704,7 @@ function downloaded(v, zipped, files = [], saved = true) {
     : state.mode === "design" ? `Pick the design, then follow ${how} (or Sew along) ${at}.`
     : escapeHtml(`Pick the design and press Start. ${ch ? `At each thread change, put on the next thread listed with the preview${same ? "; at a pause, keep the same thread on" : ""}` : "At each pause, keep the same thread on"} (Sew along shows each step).`);
   // (fabric shapes to cut: the Cutter file is said here too, not only under Download)
-  $("done-cut").hidden = !saved || !v.sheet?.cut?.length;
+  $("done-cut").hidden = !saved || !v.sheet?.cut?.length; $("done-cut-ext").textContent = ext;
   modal($("done"));
 }
 $("done-turn").insertAdjacentHTML("afterbegin", TURN_PIC);
@@ -773,7 +773,8 @@ addEventListener("afterprint", () => { $("sheet").innerHTML = ""; });
 // Design Space (and CanvasWorkspace, Silhouette's paid editions), DXF for Silhouette's free edition. The size is in the
 // name (sheet.js cutName). The shapes are as the design reads (`upright`), not as the machine sews it in a turned hoop:
 // a turned MOM came out with its letters sideways (round 10).
-const NOT_SEWN = "It's for the cutting machine only: the embroidery machine can't read it, so only the .pes goes on the USB stick.";
+// (in the format chosen: "only the .pes" was said beside a Bernina's .exp)
+const notSewn = () => `It's for the cutting machine only: the embroidery machine can't read it, so only the .${fileFormat().ext} goes on the USB stick.`;
 const cutFiles = (v, ext) => {
   const shapes = v?.sheet?.upright || v?.sheet?.cut;
   if (!shapes?.length) return [];
@@ -789,7 +790,7 @@ const cutFile = (ext) => () => {
   // (and where it doesn't go: nothing said the SVG or DXF isn't for the embroidery machine, and a tester copied it
   // to the USB stick with the .pes)
   toast((ext === "dxf" ? `Saved ${f} to your downloads, for Silhouette Studio (File > Open). The shapes are ${mm ? `${mm[1]} × ${mm[2]} mm` : "the size in its name"}: check they open at that size.`
-    : `Saved ${f} to your downloads, for Cricut Design Space (Upload). It opens at actual size.`) + ` ${NOT_SEWN}`);
+    : `Saved ${f} to your downloads, for Cricut Design Space (Upload). It opens at actual size.`) + ` ${notSewn()}`);
 };
 $("another-open").onclick = () => studio.twoUp();
 $("cut-file").onclick = cutFile("svg");

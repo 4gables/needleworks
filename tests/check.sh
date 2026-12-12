@@ -8,14 +8,22 @@
 set -u
 cd "${0:A:h}/.."
 REF=${1:-origin/main}; BASE=${2:-}; HP=${HP:-8796}; CDP=${CDP:-9396}; U=http://127.0.0.1:$HP
-PY=/Volumes/4TB_SSD/needleworks/.venv/bin/python; OUT=${TMPDIR:-/tmp}/nw-check; mkdir -p $OUT/batch
+# (the venv is the main checkout's .venv, found from any worktree)
+PY=$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python; [ -x $PY ] || PY=python3
+OUT=${TMPDIR:-/tmp}/nw-check; mkdir -p $OUT/batch
 to() { perl -e 'alarm shift; exec @ARGV' "$@"; }   # (no `timeout` on macOS; a hung check ended a run at 0 % CPU)
 fail=0; say() { print -- "$@"; }; run() { local name=$1 secs=$2; shift 2; say "== $name"; to $secs "$@" 2>&1 | grep -E "FAIL|PROBLEM|problem|DONE|passed|failed|bad|ok:|actions, [0-9]+ over" | tail -6; (( ${pipestatus[1]} )) && fail=1; }
 changed=$(git diff --name-only $REF -- . ; git diff --name-only)
 has() { print -- "$changed" | grep -qE "$1"; }
 
 say "changed since $REF: $(print -- "$changed" | sort -u | grep -c .) files"
-for t in formats doctor open_fuzz gate text sw flow_lint door server; do run "$t.test" 600 node tests/$t.test.mjs; done
+for t in formats doctor open_fuzz gate text flow_lint door server; do run "$t.test" 600 node tests/$t.test.mjs; done
+# (stale offline hashes are a release step: a failure on main and tags, a note on a round's branch, where they are stale
+# by design. Counted as a failure everywhere, a round's run ended "CHECK FAILED" with nothing printed above it)
+say "== sw.test"; sw=$(node tests/sw.test.mjs 2>&1); swx=$?
+if (( swx )); then
+  if [[ $sw == *"hashes are stale"* && $(git rev-parse --abbrev-ref HEAD) != main && -z $(git tag --points-at HEAD) ]]; then say "  note (release step): ${${(f)sw}[3]}"; else print -- "$sw" | tail -12; fail=1; fi
+fi
 run sewn_lint 60 node tests/sewn_lint.mjs
 
 $PY tests/batch_server.py $OUT/batch $HP >/dev/null 2>&1 & SRV=$!
@@ -40,11 +48,18 @@ if has '^js/(core/|studio/(pieces|compose|lettering|shapes|fabrics|files|starter
   [[ -n $BASE ]] && say "compare: changed files vs $BASE" && for f in $BASE/*.pes; do cmp -s $f $OUT/batch/${f:t} || say "  changed ${f:t}"; done | tail -40
   # (picture_corpus.sh starts and stops its own browser and its own server on the ports it's given: not ours. Given
   # our server's port its files landed in our batch folder and its own checker count came out blank)
-  has '^js/core/(digitize|palette|fill|colour)|^js/(picture|worker)\.js' && run picture_corpus 1200 zsh tests/picture_corpus.sh $((CDP+3)) $((HP+1)) $OUT/pc
+  has '^js/core/(digitize|palette|fill|colour|picprep|regions|shade|trace|tracesew)|^js/(picture|worker|picjob)\.js' && run picture_corpus 1200 zsh tests/picture_corpus.sh $((CDP+3)) $((HP+1)) $OUT/pc
   has '^js/core/(text|raster|fonts)|^js/studio/(pieces|lettering)' && { node tests/cdp.mjs $CDP goto "$U/tests/browser/lettering_look.html?v=$RANDOM" >/dev/null; for i in $(seq 1 120); do t=$(node tests/cdp.mjs $CDP eval document.title); [[ $t == *DONE* ]] && break; sleep 5; done; say "== lettering_look $t"; [[ $t == *" 0\""* ]] || fail=1; }
 fi
 
-run files_flow 900 node tests/files_flow.mjs $CDP $U
+# (a fresh browser: after the batches' 600 files the shared one dropped a request, "fetch failed", and its cache held
+# every font, so "the design's fonts load first" read cached fonts as loaded early)
+# A headless renderer that deadlocks (0 % CPU, and the debugger can't pause it: Chrome, not the page, cdp.mjs says
+# which) is run again once in a fresh browser and said; a page stuck in its own code fails as it is.
+ffresh() { node tests/cdp.mjs $CDP stop >/dev/null 2>&1; rm -rf $OUT/chrome-ff; node tests/cdp.mjs $CDP start $OUT/chrome-ff >/dev/null 2>&1; node tests/cdp.mjs $CDP nocache >/dev/null; }
+ffresh; say "== files_flow"; ff=$(to 900 node tests/files_flow.mjs $CDP $U 2>&1)
+if [[ $ff == *"debugger couldn't pause it"* ]]; then say "  note: headless Chrome froze (renderer deadlocked, not the page's code): run again"; ffresh; ff=$(to 900 node tests/files_flow.mjs $CDP $U 2>&1); fi
+print -- "$ff" | grep -E "FAIL|PROBLEM|problem|DONE|passed|failed|bad|ok:|took over" | tail -6; [[ $ff == *"DONE "*" 0"* ]] || fail=1
 # one release at a time (its own server and browser)
 has '^sw\.js|^js/app\.js' && run upgrade 400 zsh tests/upgrade.sh $((HP+2)) $((CDP+4))
 # speed on a busy design (15 pieces + appliqué letters): no everyday action may hold the page over 600 ms (they sit at

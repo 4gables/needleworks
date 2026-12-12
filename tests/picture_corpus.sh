@@ -11,8 +11,8 @@
 set -u
 CDP=$1 HP=$2 OUT=${3:A} Q=${4:-}
 cd ${0:A:h}/..
-PY=/Volumes/4TB_SSD/needleworks/.venv/bin/python
-[ -x $PY ] || PY=python3
+# (the venv is the main checkout's .venv, found from any worktree)
+PY=$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/bin/python; [ -x $PY ] || PY=python3
 mkdir -p $OUT; rm -f $OUT/pc_*.pes(N) $OUT/pc_*.png(N) $OUT/picture_corpus.json(N)
 $PY tests/batch_server.py $OUT $HP > /dev/null 2>&1 &
 SRV=$!

@@ -14,15 +14,15 @@
  },
  "pictures, filled": {
   "files": 18,
-  "stitches": 205307,
-  "trims": 1616,
-  "loose": 93,
-  "wasted": 56,
-  "ends": 1434,
-  "lockOut": 65,
+  "stitches": 206285,
+  "trims": 1631,
+  "loose": 91,
+  "wasted": 51,
+  "ends": 1449,
+  "lockOut": 5,
   "zeroTie": 0,
   "tiny": 0,
-  "atLimit": 4,
+  "atLimit": 3,
   "over": 0
  },
  "pictures, cross-stitch": {

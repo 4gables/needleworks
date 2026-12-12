@@ -33,6 +33,10 @@ expect("bold square, back()", lint([run(square, 2, true), run(back(square), 2, t
 // R8: satin frame whose edge walk was closed (stepped 2.2 mm back across the border: trim + jump) -> open edge walk
 expect("satin frame, closed edge walk (R8)", lint([loop(edgeWalk(circle, 3, true)), loop(zigzag(circle, 2.1, 2, true)), loop(satin(circle, 3, 0.4, 0.3, true))]), "hidden", 1);
 expect("satin frame, as built", lint([edgeWalk(circle, 3, true), loop(zigzag(circle, 2.1, 2, true)), loop(satin(circle, 3, 0.4, 0.3, true))]), "avoid", 0);
+// S4: a dot sewn as its own lock (all its points within the lock zones) is the stitch, not an exposed lock; a lock
+// beside a long run still counts when it sits off the run
+{ const dots = [[[-30, 0], [-29.6, 0], [-29.6, 0.4]], [[30, 0], [30.4, 0], [30.4, 0.4]]];
+  expect("dots that are their own lock", lint(dots), "lockOut", 0); }
 // bookmark border before 2026-10-31: zigzag and satin not closed, the satin a column away
 // (a ring whose zigzag ends on the far edge from where the satin starts: it depends on the station count)
 const odd = Array.from({ length: 106 }, (_, i) => [40 * Math.cos((i * Math.PI) / 53), 40 * Math.sin((i * Math.PI) / 53)]);

@@ -204,7 +204,7 @@ export function letters(text, family, size, style = "auto", spacing = 0, kern = 
   const parts = comps.flatMap((c, k) => c.map(([p, mode, e], j) => [p.map(([x, y]) => [(x - cx) * s, (y - info.baseline) * s]), mode, k > 0 && j === 0 && (print || (!!c.mark && !!comps[k - 1].mark)), caps.get(e) || 0, taperOf(p, e), endsOf(p, e), sidesOf(p, e), thickOf(p, e), j === 0 && !!c.link]));
   const open = Math.min(satinW || Infinity, ...caps.values());
   const pockets = counters.map((c) => ({ peak: c.peak * s, saddle: c.saddle * s }));
-  return { parts, satinW, xh, stroke, open, pockets, top: (y0 - info.baseline) * s, bottom: (y1 - info.baseline) * s };
+  return { parts, satinW, xh, cap: info.cap * s, stroke, open, pockets, top: (y0 - info.baseline) * s, bottom: (y1 - info.baseline) * s };
 }
 // Columns (mm, by stroke) narrower than the word's `w` where a counter would otherwise close: every counter
 // (`counterPockets`, px, scaled by s) stays at least 0.8 mm open between the needle points once pull comp is added

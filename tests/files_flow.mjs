@@ -225,6 +225,9 @@ for (const [bytes, says, pic] of [[png, /is a picture \(PNG\)/, true], ["new Uin
 // other font is asked for only once the design's own have come.
 {
   await ev(`localStorage.clear(), 1`);
+  // (what is measured is the network's order: fonts already in the browser's cache all arrive at once, and old file
+  // dates make them cacheable without asking, so this failed on unchanged main from an older checkout)
+  await call("nocache");
   await call("goto", `${base}/?v=fonts${Date.now()}#design`);
   // (the first-visit design: one lettering, selected, its font in the editor)
   const r = await run(`await __ff.wait(() => document.body.dataset.mode && !document.getElementById("download").disabled && document.querySelector('#st-edit select[data-k="font"]'), 30000);

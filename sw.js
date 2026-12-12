@@ -11,10 +11,10 @@
 // cache.
 // (`SET`: a fingerprint of the list below, written with the hashes. It is part of the cache's name, so a release whose
 // files changed can never install into the cache the running one is serving from, version number bumped or not.)
-const SET = "dabf1e249cf6";
-const CACHE = `needleworks-v51-${SET}`, SHARED = "needleworks-shared";
+const SET = "44d85ab48dae";
+const CACHE = `needleworks-v52-${SET}`, SHARED = "needleworks-shared";
 const FILES = {
-  "index.html": "0bbc8e63ae598185316bb178efb6045d0984089e48b2601e2646baffa41498ff",
+  "index.html": "d2dbbdd85f292c8e88763e6a3053a53296daa90d2ddacff2d3fe30d043f70f9d",
   "manifest.webmanifest": "82f627e1def5254866cf364a55a1c2a85e2c3dd61abeeb890829362969fcfb63",
   "css/app.css": "1c7d8c982f85243b3f2e3c6cd910a7b1601d1b2c9362adfa518f114061165938",
   "assets/icon-192.png": "19ae131e0ea47270a4cd0eefdac045f1811f7b3b25966a08d27e3c94b3262c76",
@@ -41,7 +41,7 @@ const FILES = {
   "fonts/Satisfy-Regular.woff2": "693c536670f722fc975f38664c4b87315e5b3b784e01200fe309ecaed9c090e3",
   "fonts/Yellowtail-Regular.woff2": "4be14e2b33416b292c558bbb36b6ca50ee7a44dab395fd475a7d45830c99b6f8",
   "fonts/ZillaSlab-SemiBold.woff2": "b7e8f316b83ba8889baf7a9993fb5805c845a04d985a08b3df483efddf9a99aa",
-  "js/app.js": "d678906ebc5226e0853ea187acddf97924f3cc4bce936234677dc9b6201c8e93",
+  "js/app.js": "4fe88ff29b841be4da148a9a55b07d1309bb508251cc3d0bdf7daa69428f6293",
   "js/words.js": "32351ae8626fa69c73fbb07762152d451d8c812b98a9172210705a9fa2fc6ac4",
   "js/core/brandcharts.js": "85f4772a2de19ab56691d984a8aad930b2c427cd34498c70f66933c6f09199be",
   "js/core/brands.js": "cb0a36b5fe3128de55654bdd350bdc86508f11fb089eb822bd73b7a26eba1c59",
@@ -62,15 +62,15 @@ const FILES = {
   "js/core/raster.js": "fffd64cd4bf85d96ebbc3bb69f16a76f439415d176850625ea3294e9a9a54fa6",
   "js/core/regions.js": "4e24ba2c2d89c91a51bf3952db56ff4346d73783921a877911b97e1d45ad5813",
   "js/core/shade.js": "2eb89bf74a39de6a3d403d2e9e7c356931cc25fc8e7bd2351750f40ce30b477f",
-  "js/core/text.js": "a253f11cfeafe6c9dd630fb3c2f010f0a88b37771923e92ffa9db70f32ff0378",
+  "js/core/text.js": "c49c999191e3326e7796632146bf17c6a38519e96dbad2efa0d37ed8e40b1678",
   "js/core/typed.js": "bca3a62351d99bff324c3012869f3910ec697bdc744906cf74a18f013df99e38",
   "js/core/threads.js": "2f843722671915cef7d2aad9344f171040e59d2cf70aa43b139da9dd4229fc1f",
   "js/doctor.js": "5653d26f544b9f11cd96ee2381bebae5c5c98ae74a6d78f690d70b2045820b83",
   "js/opened.js": "c0e40a9c5328d974ba46d62d25fcd49ce8308ef1b33f16ff829bef5fd225dc71",
   "js/artwords.js": "121c1065e3de5d8e0b28f0d3dffb4805439bc8b09768b90a7024c72d31bb1946",
-  "js/picture.js": "20ffd4f6309f6d7932a51d5fcf68b0e2e0f483b2b4aa3636df3e72198458e7d3",
+  "js/picture.js": "582a4d6edf9ee438d16f33ef84f50c630a4cd50e03f587c7dd563135f9c2662b",
   "js/threadui.js": "8ceabd64367deaaa390dd1b99ff44ae7f6ee9a461d188c77e9c35263747af525",
-  "js/along.js": "5877433450bc9b2e8c474a46829e506b62a16b805fee20dc6bd68284239e4c7c",
+  "js/along.js": "d698a1613722809d84783b083521be4afb4761cbd08ee3eb338c3eb33713deab",
   "js/onitem.js": "e8f881bc81209ff19ee6a80c75afa0abb9a2f120077228d9370b5c864e054f6d",
   "js/focus.js": "a6526a6b42e5283aa7d6ff51fada31c98c001cf4240fd430d20c82c753e537be",
   "js/quality.js": "884c358c4f924c97f158c52722b18add1dd5f44e97d848a59743b52be068e4ee",
@@ -86,8 +86,8 @@ const FILES = {
   "js/studio/compose.js": "66cf92e7148d2cf234babc7c7b07d6cb7f738695e324ac96508d658d96fe315d",
   "js/studio/fabrics.js": "164cab091bcee138dbeb614844ad2592bc1b2bbf1b587f387d454b4514905475",
   "js/studio/files.js": "3c1d1c2798c1f8d7e3611d83312886ce1a0555ff9ecb773808a67275cccdedb5",
-  "js/studio/lettering.js": "8f5a8cdc39e886c80b948a9df6f0c50224bcb5e75a77ba71d31f0ce23b39c88b",
-  "js/studio/pieces.js": "e8c25a92732c6f56b2d9343b37595ac73b9dcb2922fb3f2552f39bf4fbb9efbb",
+  "js/studio/lettering.js": "f5216587e7902136e13cb10b928e3e7a35359dda08c23385d20312eb219d8b51",
+  "js/studio/pieces.js": "3af5094d0667c60c619a100d0681ff92cc59759decd5865697cc9cba7f730677",
   "js/studio/placing.js": "7c7febc418dec709f6bdb1fa6f9d30e4e7f720c672922cc4cc66bab353f43cdb",
   "js/studio/shapes.js": "b93cba0d68d3d4ba6ef497d6f984ca1912778fe01d5149d683c10f8f2d0b9257",
   "js/studio/starters.js": "e036db5d21a94a6cec9c9844bf1c26048e5242b4fcd986b793b9c4159fdf6d32",
@@ -122,7 +122,7 @@ const FILES = {
   "js/core/areas.js": "0e5729ec0ae789f426adc49ecc1f2d3e9a21b8c47dd3cc06639f8e9db49801e4",
   "js/core/grid.js": "c213a2103ab299554d805123c3172f7a2aa2a5283c894154aa8dda76008167cb",
   "js/core/limits.js": "65e92548afe9e1278a38f87324de126048c83713e30c4eb6cdf66bd3dc8ced39",
-  "js/core/picprep.js": "66d84de80b018aa3b1d5dcf440c668ca9650d75cbf82816a8c4cd506678e6bc8",
+  "js/core/picprep.js": "fbca1b554e9b9beda0830969ec5c44e8c4ce889fa9a541c755a6084209c53097",
   "js/core/turn.js": "6b2c99d6192fef78e95e488126776194a368a0e89b1bd48009f2123ce7394081",
   "js/core/trace.js": "f973669092f869253fccfed1e9f5aa0b64cd782b0578d855881a38cc8585f65e",
   "js/core/tracesew.js": "758bd488bc07f160b4df9cce8a3ece0617882ceb5baae4f807010f7fe7f0b4af",

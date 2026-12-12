@@ -41,9 +41,10 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
 - Print letters on a knit or a towel are sewn as read (`letters` asRead), whatever loose threads that leaves: the
   skip order sews the letters between ones already sewn, and on a fabric that gives under the needle the second
   pass can sit off the first's baseline. On stable fabrics the skip order stays (no loose threads to snip).
-- Known, not done: lines of one piece are each sized to the first line's x-height, and a line of digits or capitals
-  counts their full height as its x-height, so "2026" under "Made with love" comes out a third smaller (and at 9 mm
-  as a fine line under satin lines).
+- Lines of one piece are one font size: each line's capital height (`letters` `cap`, the font's "H") is the first
+  line's. Until 2026-12 they were matched by x-height, and a line with no small letters counts its capitals as its
+  x-height: "2026" under "xo" in Josefin Sans came out 37 mm wide where the font draws it 63, and "made by mom" under
+  "LOVE" 177 mm wide where it is 103. Lines in the same case are unchanged.
 - Print letters (`order(..., { whole, skip })`): each move between letters is a trim (over 5.5 mm + half a column
   between starts) or a loose thread to snip, never a stitch. Two things keep them trims: a letter may begin partway
   along a plain stroke (every half mm or tenth of the x-height; a stroke with a taper, a shaped end or sides is only
