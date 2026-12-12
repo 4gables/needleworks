@@ -110,21 +110,27 @@ export function contentBox(bitmap) {
   // nothing could say it was left out)
   ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bitmap, 0, 0, w, h);
-  const d = ctx.getImageData(0, 0, w, h).data;
+  const b = inkBox(ctx.getImageData(0, 0, w, h).data, w, h);
+  if (!b) return { sx: 0, sy: 0, sw: bitmap.width, sh: bitmap.height };
+  const m = 2, [x0, y0, x1, y1] = [Math.max(0, b[0] - m), Math.max(0, b[1] - m), Math.min(w - 1, b[2] + m), Math.min(h - 1, b[3] + m)];
+  return { sx: x0 / k, sy: y0 / k, sw: (x1 - x0 + 1) / k, sh: (y1 - y0 + 1) / k };
+}
+// The inked box of RGBA pixels [x0, y0, x1, y1] (null: no ink): opaque pixels unlike the page's colour, read from the
+// border. A see-through border is no colour: every opaque pixel is ink. (Its pixels are 0,0,0,0, so the page read as
+// black, and black lettering beside a coloured shape was cropped out of the design: 2026-11-21 bake-off.)
+export function inkBox(d, w, h) {
   const border = [];
   for (let x = 0; x < w; x++) border.push(x, (h - 1) * w + x);
   for (let y = 0; y < h; y++) border.push(y * w, y * w + w - 1);
-  const avg = [0, 1, 2].map((ch) => border.reduce((a, i) => a + d[i * 4 + ch], 0) / border.length);
+  const solid = border.filter((i) => d[i * 4 + 3] > 127), clear = solid.length <= border.length / 2;
+  const avg = [0, 1, 2].map((ch) => solid.reduce((a, i) => a + d[i * 4 + ch], 0) / (solid.length || 1));
   let x0 = w, y0 = h, x1 = -1, y1 = -1;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const i = (y * w + x) * 4;
-    const ink = d[i + 3] > 127 && Math.abs(d[i] - avg[0]) + Math.abs(d[i + 1] - avg[1]) + Math.abs(d[i + 2] - avg[2]) > 60;
+    const ink = d[i + 3] > 127 && (clear || Math.abs(d[i] - avg[0]) + Math.abs(d[i + 1] - avg[1]) + Math.abs(d[i + 2] - avg[2]) > 60);
     if (ink) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   }
-  if (x1 < 0) return { sx: 0, sy: 0, sw: bitmap.width, sh: bitmap.height };
-  const m = 2;
-  x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
-  return { sx: x0 / k, sy: y0 / k, sw: (x1 - x0 + 1) / k, sh: (y1 - y0 + 1) / k };
+  return x1 < 0 ? null : [x0, y0, x1, y1];
 }
 
 // A picture of several separate things (a sheet of three motifs: a horse, a cup, a jersey) shares one set of thread

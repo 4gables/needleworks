@@ -6,6 +6,7 @@ import { handle } from "../server/handler.mjs";
 import { memoryStore } from "../server/store-memory.mjs";
 import { pack, unpack } from "../js/wire.js";
 import { pictureJob } from "../js/picjob.js";
+import { inkBox } from "../js/core/picprep.js";
 import { COLOR_CHANGE, STITCH, readEmbroidery } from "../js/core/formats.js";
 
 const bad = [], check = (ok, what) => { if (!ok) bad.push(what); };
@@ -13,6 +14,14 @@ const bad = [], check = (ok, what) => { if (!ok) bad.push(what); };
 { const v = { a: [1, 2.5], inf: Infinity, img: { width: 2, height: 1, data: new Uint8ClampedArray([1, 2, 3, 4, 5, 6, 7, 8]) }, f: new Float64Array([0.1, 2e300]), n: { l: new Int32Array([-5, 7]) } };
   const u = unpack(Buffer.from(pack(v)));
   check(u.inf === Infinity && u.f[0] === 0.1 && u.f[1] === 2e300 && u.n.l[0] === -5 && u.img.data[7] === 8 && u.img.data instanceof Uint8ClampedArray, "the wire changed a value"); }
+
+// a picture's design box (picprep.js `inkBox`): black lettering beside a red bar on a see-through ground is all ink
+// (its clear pixels are 0,0,0,0: read as a black page, the lettering was cropped out); on a white page, the same
+{ const w = 20, h = 10, put = (d, x, y, c) => d.set([...c, 255], (y * w + x) * 4);
+  const clear = new Uint8ClampedArray(w * h * 4), page = new Uint8ClampedArray(w * h * 4).fill(255);
+  for (const d of [clear, page]) { for (let x = 2; x < 6; x++) put(d, x, 4, [0, 0, 0]); for (let x = 12; x < 16; x++) put(d, x, 5, [220, 20, 30]); }
+  check(String(inkBox(clear, w, h)) === "2,4,15,5", "see-through picture's box misses its black: " + inkBox(clear, w, h));
+  check(String(inkBox(page, w, h)) === "2,4,15,5", "white-page picture's box is wrong: " + inkBox(page, w, h)); }
 
 const img = (w, h) => { const d = new Uint8ClampedArray(w * h * 4).fill(255);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, u = x / w, v = y / h;

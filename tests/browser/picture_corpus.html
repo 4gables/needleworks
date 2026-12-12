@@ -156,6 +156,11 @@ const PICS = [
   { name: "png_clear", check: { never: ["background"] }, n: 2, back: null, layers: [
     { role: "ink", col: "#2b9348", draw: (c) => { starPath(c, 400, 260, 200, 90); c.fillStyle = "#2b9348"; c.fill(); } },
     { role: "text", col: "#1b1b1b", draw: (c) => text(c, "Lucky", 400, 560, font("bold", 120), "#1b1b1b") }] },
+  // pure black lettering beside a colour on see-through: its clear pixels are 0,0,0,0, and the design box read the page
+  // as black and cropped the lettering out (2026-11-21 bake-off; png_clear's #1b1b1b was far enough from black to pass)
+  { name: "png_clear_black", check: { never: ["background"] }, n: 2, back: null, layers: [
+    { role: "ink", col: "#d62828", draw: (c) => { heartPath(c, 400, 230, 260); c.fillStyle = "#d62828"; c.fill(); } },
+    { role: "text", col: "#000000", draw: (c) => text(c, "Love", 400, 560, font("bold", 120), "#000000") }] },
   // see-through round a coloured badge: the badge is the design
   { name: "png_badge", n: 3, back: null, layers: [
     { role: "ink", col: "#264653", draw: (c) => { c.fillStyle = "#264653"; c.beginPath(); c.roundRect(150, 60, 500, 480, 60); c.fill(); } },
@@ -323,7 +328,7 @@ const PICS = [
 // picture; reported per kind and style with the change from tests/fixtures/look.json. The corpus's own drawings by kind,
 // and the AI-style art of tests/browser/art.js (no drawn regions to check: only the file's checks and the look)
 const KINDS = { logo: "logo_bold_1c logo_regular_2c logo_thin_3c text_dots jpeg_logo lavender_title", drawing: "rules crayon marker pastel_lines doodle_sheet child_drawing ground_line ground_line_inset",
-  shapes: "outline_vs_filled png_clear png_badge tiny_50px huge_6000px one_colour near_identical framed panel very_dark dark_on_black white_inside white_diamonds gap_chosen mark_rubbed colours_joined polka_dots",
+  shapes: "outline_vs_filled png_clear png_clear_black png_badge tiny_50px huge_6000px one_colour near_identical framed panel very_dark dark_on_black white_inside white_diamonds gap_chosen mark_rubbed colours_joined polka_dots",
   gradient: "gradient soft_shadow", photo: "photo_noise jpeg_flower" };
 for (const p of PICS) p.kind = Object.keys(KINDS).find((k) => KINDS[k].split(" ").includes(p.name)) || (p.name.startsWith("stitched_") ? "stitched sheet" : "other");
 for (const a of ART) PICS.push({ ...a, art: true, colours: false, n: 6, layers: [{ role: "art", draw: (c, r) => a.draw(c, r) }],

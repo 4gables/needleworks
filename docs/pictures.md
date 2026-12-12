@@ -65,6 +65,13 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
   the ink `keptParts` measures (a rubbed-out scribble was ringed as a lost part). The entries are kept in `pic.last`
   with the last visit's picture and come back with it (whole picture only, not one part of several); a new, turned
   or cropped picture starts with none. Corpus: `gap_chosen`, `mark_rubbed`, `colours_joined`.
+- **The design box** (`picprep.js` `contentBox`, `inkBox`): the picture's inked part, what Size measures. Ink is an
+  opaque pixel unlike the page's colour, read from the border's opaque pixels only; a border that is mostly
+  see-through has no colour, and every opaque pixel is ink. A see-through pixel is 0,0,0,0, so averaged in, the page
+  read as black: pure black lettering beside a coloured shape was cropped out of the design and never sewn (2026-11-21
+  bake-off; corpus `png_clear_black`: 0 % of the black "Love" sewn before, all of it after; `png_clear`'s #1b1b1b was
+  81 from black, past the 60 threshold, so it never showed). The look score rated the file without the word higher
+  (85.7 against 83.4): one more reason it judges nothing on its own.
 - **Crop** (beside Rotate): drag across the part to keep; the cropped picture replaces the picture as a turned one
   does (`replacePicture`: kept for the next visit, parts found again, nothing chosen carries over).
 - A closed-in part left bare (`spare`) that is a quarter of the picture or more (framed_s100_edge's cream panel at 3
