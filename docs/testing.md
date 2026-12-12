@@ -41,9 +41,13 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
   `device_add usb-storage,drive=xfer,id=xferdev,removable=on`: a USB stick appears; `device_del xferdev` before
   rewriting the image). QEMU, sandboxed, opens only files it was started with: reuse `files.iso` (a FAT32 image from
   `newfs_msdos` works as well as an ISO).
-- Quit UTM after a VM check (`osascript -e 'quit app "UTM"'`; `utmctl stop` leaves the app open). With it open,
-  files_flow hung at 0 % CPU on "a starter picked while the design is the picture" (the page never answered again;
-  v36 and v37 hung the same way, 2026-11-17) and passed the moment it was quit.
+- Quit UTM after a VM check (`osascript -e 'quit app "UTM"'`; `utmctl stop` leaves the app open).
+- Headless Chrome's renderer sometimes deadlocks: at files_flow's "a starter picked while the design is the
+  picture" (1 run in 4 to 7 in 8 on 2026-12-12, with UTM closed; v36/v37 hung there too, then put down to UTM). Every
+  Chrome process at 0 % CPU and the debugger can't pause the page, so it is Chrome, not a loop in the page's code
+  (that pauses, and cdp.mjs then says the stack: "stuck in ..."). The same step alone passed 42 times in a row.
+  cdp.mjs ends any page step after 150 s with which of the two it was; check.sh runs files_flow again once for the
+  first. Before 2026-12-12 it surfaced as "TypeError: fetch failed" (Node's 300 s limit on the daemon's answer).
 - `pe900_check.py` judges a file named `*6x10*` on the 160 x 260 mm field, and every version 6 file's header page
   (100 x 100, or 160 x 260 for a design no 130 x 180 field holds).
 - Brother diff (`tests/brother_diff_core.js`): Brother-made PES files are re-written with `writePES` and the PEC

@@ -83,7 +83,7 @@ await s.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: p
 await s.send("Page.enable"); await s.send("Runtime.enable");
 // (an eval whose promise never settles, a page that navigated or hung mid-step, held the caller's request past Node's
 // 300 s header limit: the test died "fetch failed" with nothing said of which step. Now it's an error that says so)
-const EVAL_MS = 240000;
+const EVAL_MS = 150000;   // (well under Node's 300 s, leaving time to look at a frozen page)
 const ev = async (expr) => {
   let t; const late = new Promise((_, j) => { t = setTimeout(async () => {
     // (is the page's thread stuck, or did a promise just never settle?)
@@ -91,10 +91,12 @@ const ev = async (expr) => {
     // (frozen: the debugger can still pause it, and where it is stuck is the finding)
     let where = "";
     if (probe.startsWith("page frozen")) try {
-      await s.send("Debugger.enable"); const stop = new Promise((r) => { const k = setInterval(() => { const e = s.events.find((v) => v.method === "Debugger.paused"); if (e) { clearInterval(k); r(e); } }, 100); setTimeout(() => { clearInterval(k); r(null); }, 5000); });
-      await s.send("Debugger.pause"); const e = await stop;
+      const within = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(null), ms))]);
+      const stop = new Promise((r) => { const k = setInterval(() => { const e = s.events.find((v) => v.method === "Debugger.paused"); if (e) { clearInterval(k); r(e); } }, 100); setTimeout(() => { clearInterval(k); r(null); }, 60000); });
+      s.send("Debugger.enable").catch(() => {}); await within(s.send("Debugger.pause"), 60000); const e = await stop;
+      if (!e) where = " (the debugger couldn't pause it)";
       if (e) where = " stuck in: " + e.params.callFrames.slice(0, 12).map((f) => `${f.functionName || "(anon)"} ${f.url.split("/").slice(-2).join("/")}:${f.location.lineNumber + 1}`).join(" < ");
-      await s.send("Debugger.resume").catch(() => {});
+      s.send("Debugger.resume").catch(() => {});
     } catch {}
     j(new Error(`eval took over ${EVAL_MS / 1000} s (${probe})${where}: ${expr.replace(/\s+/g, " ").slice(0, 160)}`)); }, EVAL_MS); });
   const r = await Promise.race([s.send("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true, userGesture: true }), late]).finally(() => clearTimeout(t));

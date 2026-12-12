@@ -54,8 +54,12 @@ fi
 
 # (a fresh browser: after the batches' 600 files the shared one dropped a request, "fetch failed", and its cache held
 # every font, so "the design's fonts load first" read cached fonts as loaded early)
-node tests/cdp.mjs $CDP stop >/dev/null 2>&1; rm -rf $OUT/chrome-ff; node tests/cdp.mjs $CDP start $OUT/chrome-ff >/dev/null 2>&1; node tests/cdp.mjs $CDP nocache >/dev/null
-run files_flow 900 node tests/files_flow.mjs $CDP $U
+# A headless renderer that deadlocks (0 % CPU, and the debugger can't pause it: Chrome, not the page, cdp.mjs says
+# which) is run again once in a fresh browser and said; a page stuck in its own code fails as it is.
+ffresh() { node tests/cdp.mjs $CDP stop >/dev/null 2>&1; rm -rf $OUT/chrome-ff; node tests/cdp.mjs $CDP start $OUT/chrome-ff >/dev/null 2>&1; node tests/cdp.mjs $CDP nocache >/dev/null; }
+ffresh; say "== files_flow"; ff=$(to 900 node tests/files_flow.mjs $CDP $U 2>&1)
+if [[ $ff == *"debugger couldn't pause it"* ]]; then say "  note: headless Chrome froze (renderer deadlocked, not the page's code): run again"; ffresh; ff=$(to 900 node tests/files_flow.mjs $CDP $U 2>&1); fi
+print -- "$ff" | grep -E "FAIL|PROBLEM|problem|DONE|passed|failed|bad|ok:|took over" | tail -6; [[ $ff == *"DONE "*" 0"* ]] || fail=1
 # one release at a time (its own server and browser)
 has '^sw\.js|^js/app\.js' && run upgrade 400 zsh tests/upgrade.sh $((HP+2)) $((CDP+4))
 # speed on a busy design (15 pieces + appliqué letters): no everyday action may hold the page over 600 ms (they sit at
