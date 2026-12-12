@@ -111,7 +111,9 @@ export function flow(pattern) {
   }
   for (const r of runs) {
     const blk = B(r.block);
-    for (let k = 0; k < r.pts.length; k++) if (r.lock[k] && !body[cell(r.pts[k])]) blk.lockOut++;
+    // (a run that is all lock, a dot sewn as its own tie-in and tie-off, is the stitch itself: nothing to hide in. It
+    // was most of S4's 90 "exposed locks" on the picture samples)
+    if (!r.lock.every(Boolean)) for (let k = 0; k < r.pts.length; k++) if (r.lock[k] && !body[cell(r.pts[k])]) blk.lockOut++;
     // tie-in after a jump: never leaves the hole, or one hole three times
     if (r.jumpBefore || r.trimBefore) {
       const head = r.pts.slice(0, r.headLen);
