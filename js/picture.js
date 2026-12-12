@@ -108,7 +108,6 @@ export async function makePicture() {
   state.pic.owned = r.owned || null;
   p.map = r.areaMap && r.plan ? { ...r.areaMap, frac: r.plan.frac, box: r.box } : null; areasUI();
   // (the fabric's colour closed in by the design: sewn, or left out, and said: insideNote)
-  verdictUI(r);
   state.pic.closed = r.closed || 0; state.pic.spare = !!r.spare; state.pic.fabric = r.colors.find((c) => c.background) || null;
   // (the paper inside a line drawing, left as fabric: digitize.js `lineInside`; its share of the design, for the note)
   state.pic.paper = (p.style === "fill" && r.fine?.paper) || 0; state.pic.ink = r.fine?.inkMm2 || 0;
@@ -134,6 +133,8 @@ export async function makePicture() {
   { let cuts = 0, was = 0; for (const [, , c] of r.pattern.stitches) { if ((c === 1 || c === 2) && was === 0) cuts++; was = c === 1 || c === 2 ? 1 : 0; }
     if (r.real) cuts = r.real.cuts;
     p.busy = s.style === "fill" && cuts >= BUSY ? { cuts, stitches: r.real ? r.real.stitches : r.pattern.stitches.filter((q) => q[2] === 0).length } : null; }
+  // (after the busy count: "Good for stitching" stood over a busy picture's warning, two checks that didn't know of each other)
+  verdictUI(r);
   p.fine = { ...r.fine, tries: r.tries }; p.checking = false;
   fineUI(r.fine); shadeNote(r.fine);
   const base = safeName((state.pic.file?.name || "picture").replace(/\.[^.]+$/, "") + (p.part ? `_${p.part}` : ""), "picture");
@@ -206,8 +207,9 @@ async function showLeft(btn) {
     const groups = [];
     for (const q of pts) { const g = groups.find((h) => h.some((o) => Math.abs(o[0] - q[0]) <= 20 && Math.abs(o[1] - q[1]) <= 20)); if (g) g.push(q); else groups.push([q]); }
     const marks = groups.filter((g) => g.length > 1).map((g) => { const xs = g.map((o) => o[0]), ys = g.map((o) => o[1]), x = (Math.min(...xs) + Math.max(...xs)) / 2, y = (Math.min(...ys) + Math.max(...ys)) / 2; return [x, y, Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)) / 2]; });
+    // (a speck of a stitch or two has nothing to ring: the count says so, not "5 left out" over 2 rings)
     if (!marks.length) { btn.textContent = "They're too small to show"; return; }
-    v.marks = marks; paint(); btn.textContent = `Ringed on the preview (${marks.length})`;
+    v.marks = marks; paint(); btn.textContent = marks.length < p.left ? `Ringed on the preview: ${marks.length} of ${p.left} (the rest are a stitch or two)` : `Ringed on the preview (${marks.length})`;
     clearTimeout(showing); showing = setTimeout(() => { showing = 0; if (v.marks === marks) { v.marks = null; if (state.view === v) paint(); } detailsNote(); }, 8000);
     return;
   } finally { if (showing === 1) { showing = 0; } }
@@ -250,6 +252,8 @@ function verdictUI(r) {
   el.hidden = !r || p.sample || typeof r.flat !== "number"; if (el.hidden) { el.textContent = ""; p.art = null; return; }
   const flat = !r.smooth && p.smooth !== false && r.flat >= 0.55, sewn = (r.colors || []).filter((c) => !c.background && c.area > 0 && !p.skip.includes(c.id)).length;
   const said = artSaid(r.art, { size: Math.min(p.size, p.max || p.size), max: p.max || p.size, colors: p.colors, most: MOST, style: p.style, flat, smoothed: !!r.smooth, lost: lostMuch(r.fine?.kept), bg: p.bg, skip: p.skip, sewn });
+  // (a busy picture is one of the things that won't sew well: said here in one line, its numbers and ways out by Download)
+  if (p.busy && p.style === "fill") said.bad.push({ id: "busy", spots: [], fix: null, text: `It sews in about ${Math.round(p.busy.cuts / 10) * 10} separate pieces, with a thread cut after each.`, else: "Fewer thread colours or a plainer picture sew it in fewer pieces." });
   p.art = said; p.artShown = null; $("pic-thumb").classList.remove("showing");
   el.dataset.kind = r.smooth ? "smoothed" : !flat ? "photo" : said.bad.length ? "check" : "good";
   const head = r.smooth
