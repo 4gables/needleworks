@@ -5,6 +5,7 @@ import { designStats, readEmbroidery, validatePES, writePES } from "../js/core/f
 import { checkup, fitFix, fix, landJumps, openedFile, sortColors } from "../js/doctor.js";
 import { moves, satinGap, verdictOf } from "../js/quality.js";
 import { distanceTransform } from "../js/core/raster.js";
+import { writeDST } from "../js/core/formats-out.js";
 
 // Thread laid per mm² in each colour block (stitch length over the area its stitches cover, closed over 1.2 mm on a
 // 4 px/mm grid). A resized copy covers as its source did: re-stitched gnome at 50 and 250 % had half its fills'
@@ -157,6 +158,22 @@ for (const dir of dirs) for (const f of readdirSync(dir).filter((x) => (dir.ends
   if (two.threads.length !== 1 || v.length) { bad++; console.error(`FAIL threads per block: ${two.threads.length}, ${v.map((q) => q.key)}`); }
   n++;
   if (!verdictOf(writePES({ ...p, threads: [{ color: "#ed171f" }, { color: "#0e1f7c" }] })).some((q) => q.key === "colours")) { bad++; console.error("FAIL verdict misses a PEC thread count that isn't the block count"); }
+}
+// a DST with two colour changes in a row (an empty block), at the start, the end or between: opened, then every fix
+// validates (it failed with "fewer thread colours than colour changes" at v30)
+{
+  const sq = (st, ox) => { for (let i = 0; i <= 40; i++) st.push([ox + (i % 2) * 100, i * 5, 0]); };
+  const shapes = [(st) => { st.push([0, 0, 5]); sq(st, 0); }, (st) => { sq(st, 0); st.push([0, 200, 5]); },
+    (st) => { sq(st, 0); st.push([0, 0, 5], [0, 0, 5]); sq(st, 300); }, (st) => { sq(st, 0); st.push([0, 0, 5], [200, 0, 1], [0, 0, 5]); sq(st, 300); }];
+  for (const [k, make] of shapes.entries()) {
+    const st = [[0, 0, 1]]; make(st); st.push([st.at(-1)[0], st.at(-1)[1], 4]);
+    const { d } = openedFile(writeDST({ stitches: st, threads: [] }, "e"), "empty.dst");
+    for (const opts of [{}, { scale: 2 }, { scale: 0.7, tiny: true }, { sort: true }, { join: true }]) {
+      n++;
+      try { const f = fix(d, opts), v = validatePES(writePES(f), f); if (!v.ok) { bad++; console.error(`FAIL empty block ${k} ${JSON.stringify(opts)}: ${v.error}`); } }
+      catch (e) { bad++; console.error(`FAIL empty block ${k} ${JSON.stringify(opts)}: ${e.message}`); }
+    }
+  }
 }
 console.log(`doctor: ${n} fixes, ${bad} bad (colour sort helped ${sorted} files; ${covered} solid blocks' cover compared)`);
 if (bad || !n) process.exit(1);

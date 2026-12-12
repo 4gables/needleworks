@@ -254,8 +254,9 @@ leaves a design with no setting byte-identical.
 - [ ] **Z4 Test swatches** (spec 4)
 - [x] **W5 Other formats out**: DST, EXP, VP3 released (v30), see Cycle 2's line
   - [ ] JEF: Janome's thread order measured on Janome's own software (`docs/formats-out-spec.md` §7)
-  - [ ] Open tab: a DST with two colour changes in a row (an empty block) fails the doctor's fixes ("fewer thread
-    colours than colour changes"); site files never have one, outside files may
+  - [x] Open tab: a DST with two colour changes in a row (an empty block) failed the doctor's fixes ("fewer thread
+    colours than colour changes"). Passes since the threads-per-block work (checkup `blockThreads`); held by
+    tests/doctor.test.mjs (empty block at the start, the end, between, with a jump between: every fix validates)
 
 ## Cycle 4: picture to stitches, the best there is (owner, 2026-11-13)
 Owner: makers will bring their own art, often made with AI, so turning a picture into stitches is the product:
