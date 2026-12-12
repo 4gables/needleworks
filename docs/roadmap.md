@@ -127,7 +127,8 @@ Phase 2, stitch quality (measured against the scoreboard, VM-checked):
   before sewing. Files at the 24 limit: frames and fills 61 -> 0, arcs and ovals 23 -> 0, bookmarks 19 -> 4,
   towel 16 -> 6, starters 9 -> 0; `relieve` removed about 1,640 points on v27, now 9 outside pictures.
   - [ ] towel names still reach 24 in 6 files; pictures are built without easing (8 of 28 at 24); the doctor's
-    `crowd` counter not on `density.js`; a line of digits only is sized a third smaller ("2026")
+    `crowd` counter not on `density.js`. Done 2026-12: the lines of one piece are one font size (lettering.md: a
+    line of digits was sized a third smaller, "2026")
 - [ ] **S3 Vector fills** (exact edges, edge-run underlay, pull and density by fabric, contour fill)
   - [x] v26: rows worked out from the outline (row-end error 0.06 mean / 0.19 worst -> 0), edge-run underlay,
     pull by fabric (`recipes.js` `FILLS`), sections sewn in row order. 41 files: trims 182 -> 140, loose 22 -> 13,
@@ -144,7 +145,8 @@ Phase 2, stitch quality (measured against the scoreboard, VM-checked):
     time. 12 samples: trims 1162 -> 1119, loose 67 -> 51, wasted 39 -> 31. A third, bolder level was built
     four ways and dropped (`docs/pictures.md`): what is left of a picture's trims is whole sprigs, stems and
     letters
-  - [ ] exposed locks (90: mostly dots that are their own lock; flow_lint should not count a lock-only run);
+  - [ ] exposed locks (90: mostly dots that are their own lock; flow_lint no longer counts a lock-only run, 2026-12:
+    pictures, filled 65 -> 5 on v51);
     thread matching (9 of 113 hued colours on a grey thread: measured, left); Line drawing's ring moves;
     picture_history folded into picture_corpus
 
@@ -400,8 +402,9 @@ pe900_check against this baseline and ships as its own release (`docs/releases.m
   (`tests/fixtures/style_labels.json`), 69/74 agree (always-Filled 64/74), no filled picture moved; `picture_corpus.sh
   ... styles`. left: Cross-stitch is never chosen (photos measure like soft-shaded clip art); crayon/marker strokes
   and a sheet of doodles under a bold title start Filled.
-- [ ] **C5-SB Scoreboard**: refresh `tests/fixtures/quality.json` (pictures: Filled 18 files now, baseline 12) after
-  the rounds above.
+- [x] **C5-SB Scoreboard**: `tests/fixtures/quality.json` saved again 2026-12 from v51's own batch files (main, not a
+  round's), with flow_lint no longer counting a dot that is its own lock: pictures, filled lockOut 65 -> 5; the
+  stitches (+978), trims (+15) and ends (+15) it had drifted by since the last save were v39-v51's.
 - Parked: JEF (`w6-jef`) needs Janome's order for 27 more thread numbers; no source to measure them from yet (the 127
   Janome-sponsored designs gave 51).
 
