@@ -89,7 +89,8 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
   carries it (`_cut_169x54mm`). Both judged in gate.js; ezdxf (in .venv) reads ours at size. Verify with headless `Page.printToPDF`, never the real print dialog via the Chrome extension (it blocks).
 - Cut files are exactly the shapes' size (no margin), named by `cutName`, upright as the design reads (`sheet.upright`,
   never the machine's turn); gate.js refuses a size/name mismatch. Its toast, titles and the download dialog say it's
-  for the cutting machine only (`NOT_SEWN`): a tester copied it to the USB stick with the .pes.
+  for the cutting machine only (`notSewn`): a tester copied it to the USB stick with the .pes. Words that name the
+  file to copy take the chosen format's ending (`fileFormat().ext`), never a typed ".pes": W5 left three behind.
 - Sew along (`#along`): a step per screen, minutes = stitches / 550, own Have ready, Screen Wake Lock (retaken on
   visibilitychange). Its first screen has "How to hoop it, and which needle" (`hooping`): how to hoop (bare
   stabilizer for an in-the-hoop design), the design's own notes that are about hooping or the needle, else a
