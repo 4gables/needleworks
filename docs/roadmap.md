@@ -161,17 +161,30 @@ Phase 3, friction and features:
       to stem 0.63 mm apart, each part ending back at its own start); a 27 mm trim inside one connected patch
       fill; satin border fanning onto one pivot at a heart's tip and cleft (23-24 hits); a lock's sideways hit
       showing beside a one-thread stroke; wide script columns (2.2 mm) with a centre run only
-    - truth of what is said: at 6 mm print the Stroke button reads "Automatic: thin line" while the file is
-      satin; "Keep all" still says flecks are sewn in the colour round them; a caution shown with a green tick;
-      a thread label changing on resize of an opened file (Lavender -> Light Lilac); an opened design's appliqué
-      stop names lost once words are added
-    - names batch: files ignore the turned hoop (single download turned, batch not, nothing said)
-    - editor: dragging while zoomed moves a piece instead of panning; the size slider 4 px wide beside a long
-      label on an opened design; toasts covering Download for 15 s; starters keeping the sample's file name; the
-      download name flipping between pieces; stats chips cut off on a phone; Fit to hoop enlarging without
-      asking; choosing the machine enables Undo and says nothing
-    - pictures: Small details shows no before/after and its note sits far below; a busy picture (17,000
-      stitches, 180 trims) gets no warning; "Leave out specks" gave more loose threads than "Keep all" on one
+    - [x] truth of what is said (v28, 3227c0c and 849dc37; re-checked on v51, 2026-12-12, said_flow 31 of 31 with
+      every case run): the Stroke label reads the file (`sewsThin`: 5 mm thin, 6 and 8 mm bold, as sewn); "Keep
+      all" says "Every speck is sewn" and names the dots as sewn round "with either choice"; a caution in the
+      checkup is a note; ufront.pes resized keeps Lavender (`ownPalette`); gnome.pes with words added keeps its
+      placement-line steps
+    - [x] names batch: a hoop turned on purpose stays turned for every name (v28; said_flow)
+    - [x] editor (v28; said_flow, and measured on v51): a zoomed drag off the selected piece slides the view; the
+      opened design's size slider is 204-274 px at 820, 390 and 1413 px wide (`.range.wide`); notes clear of
+      Download and Send at 390, 820, 1024 and 1413 px; the stats chips are one row that slides, faded at its
+      right edge, on a phone; Fit to hoop says how much bigger, with Undo; a machine with the same hoop is no
+      Undo step and says "Set for the ..."
+    - [ ] editor, the owner's call: a starter as it comes is named after its sample words (Ashley.pes, A.pes,
+      J.pes; an opened file with "Your words" added is Your_words.pes), and the name follows the biggest words
+      as pieces are added. v28 only says the rule in Rename (a name typed there stays). Naming it another way
+      (the starter's name first, or a name that stays once shown) is a choice, not a fix
+    - [x] pictures (v28; on v51 with etsy_1): the Small details note sits 6 px under the control; "Show them"
+      rings what was left out (2 rings for "5 specks": the others are one stitch each, not ringed); the rose
+      print says "a busy picture ... 11,167 stitches in about 180 separate pieces" by Download
+    - [ ] pictures, left: "Leave out specks" gave more loose threads than "Keep all" on one (stitches); the busy
+      note stands beside a verdict of "Sews well at 100 mm" (two checks that don't know of each other: which
+      one speaks is the owner's call)
+    - [x] from (c): the cut file says it's for the cutting machine only (toast, titles, the done dialog), now
+      in the chosen format's name (it said ".pes" beside a Bernina's .exp, as did the names batch's note);
+      Ctrl+S / ⌘S puts focus on Download from the Words box
     - asked for by the expert: lettering on a circle by radius; per-piece density, underlay and pull; entry and
       exit points; trim-or-connect for small text
     Reports and screenshots: the session scratchpad's `ut27/` (not kept in the repo)
@@ -587,8 +600,6 @@ differently on two surfaces; toast timing; discoverability; picture fidelity; ex
 | Preview | ornament ribbon loop not drawn; step view shows no front fabric at step 2 |
 | Pictures | pastels and pinks matched to greys; cross-stitch can't hit the asked size; "make it stitchable" |
 | Guidance | appliqué has 6 pauses where 3 would do; Sew along has no how-to-hoop or needle tip |
-| To the machine | nothing says the SVG/DXF cut file is not for the machine |
-| Keyboard | 48-67 Tabs from the Words box to Download |
 | Speed | empty preview for about 30 s on a slow first load; thread or fabric change on 15+ pieces 1-2 s |
 | Trust | the random test twice saw Open saved switch the hoop (5x7 to 4x4), never reproduced |
 | Asked for | bone motif (2), hoop and needle tips in Sew along (2), clearer monogram order (3) |
