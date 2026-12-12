@@ -125,7 +125,10 @@ Automated checks that each guard a bug class (add a line with every new guard):
     picture_corpus measures left-out pieces itself and must agree with the note.
   - Sizes agree everywhere: `tests/sizes_lint.mjs` (used by steps_lint and surfaces).
   - Files and names flows (Rename on every exit, Picture -> Design, swaps, non-embroidery files, Madeira):
-    `node tests/files_flow.mjs CDP http://127.0.0.1:HP` (~2 min).
+    `node tests/files_flow.mjs CDP http://127.0.0.1:HP` (~2 min). Its "the design's fonts load first" check reads
+    request times, so it fails where the browser has the fonts cached without asking (files hours old, by
+    `Last-Modified`): unchanged main failed it from a two-hour-old worktree and passed from files just written
+    (2026-12-12). A failure there alone is the cache, not the page: run it from a fresh checkout before believing it.
   - Speed: `node tests/monkey.mjs CDP HP --start fifteen-letters,fifteen --budget 1000`; ganged frames:
     `--start gang-<starter>` (checks `selbox`, `exit`).
   - Asked vs sewn, entry points, speed: `node tests/sewn_lint.mjs` (CI), `tests/said_flow.mjs` (~20 s), `tests/entry_state.mjs` (~5 min,
