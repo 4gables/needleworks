@@ -4,7 +4,7 @@
 // Brother's sample folder and it shows the verdict. Extra PES files (e.g. a batch to box-check) go in D:\pes.
 //
 // usage: node tests/vm/make.mjs [pes files to add under pes/ ...]
-//   -> out/vm/iso/ and out/vm/files.iso; then `cat out/vm/files.iso > /Volumes/4TB_SSD/vm-pescheck/files.iso`
+//   -> out/vm/iso/ and out/vm/files.iso; then `cat out/vm/files.iso > /Volumes/4TB_SSD/bulk/Machine/vm-pescheck/files.iso`
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";

@@ -6,7 +6,7 @@
 # usage: sh tests/vm/run.sh [extra .pes files for D:\pes]
 set -e
 cd "$(dirname "$0")/../.."
-VM=/Volumes/4TB_SSD/vm-pescheck UTM=/Applications/UTM.app/Contents/MacOS/utmctl
+VM=/Volumes/4TB_SSD/bulk/Machine/vm-pescheck UTM=/Applications/UTM.app/Contents/MacOS/utmctl
 vnc() { python3 "$VM/tools/vnc.py" "$@"; }
 node tests/vm/make.mjs "$@"
 $UTM stop PESCHECK 2>/dev/null || true; sleep 5
