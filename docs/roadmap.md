@@ -517,6 +517,8 @@ The cause, named in 2026-11-13 and parked: we stitch from pixel edges. ZigZag tr
   since v39), and the jury's ZigZag files and tools are gone (ZigZag's renders and the sources stay on the private
   bake-off page). The sew set is made instead (T5).
 - [ ] **T3 Edges**: fill rows end on the smooth outline at v39's cover; no serration. Parked with T2.
+  2026-12: flat pictures' fills are traced and edge-run in the Picture tab (docs/pictures.md "Flat art's fills and
+  the outline"), with an outline option; from the sweater logos sewn for the owner. Thin parts still pixel columns.
 - [x] **T4 Words**, closed 2026-12: the tracer's satin strokes already sew small lettering as v50's columns do;
   re-setting read lettering in a font is a guess at the font, worth trying only if T5 shows the strokes losing.
 - [ ] **T5 Sewn**: the owner sews ours and ZigZag's of two logos; that result overrides every screen judgment.

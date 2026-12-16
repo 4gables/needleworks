@@ -623,6 +623,30 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
   - Known: a row of three florets on one baseline can read as lettering (etsy_3); script lettering joined into one
     piece is not found as lettering; the colour count of a soft picture is high, so it is said only on flat ones.
 
+## Flat art's fills and the outline (2026-12, from the sweater logos)
+Four sweater logos (BYU, KC, the Louisville L plain and outlined) were made by hand on top of the tracer for a sew-out;
+what made them clean is now the Picture tab's (`digitize.js` `tracedFill`, `outlinePaths`):
+- **Traced fills** (flat pictures, `analysis.flat` at least `TEXT.flat` 0.55, not a blend): each fill shape's pixels are
+  traced to smooth rings (core/trace.js `traceMask`: the mask alone, no colours learned; through `tracePicture` a
+  55 mm disc took 1.2 s and the page's tries stalled the Picture tab) and filled on them (`fillPolygon`, underlay with
+  it). Rows read off the pixels ended on a pixel step (a serrated edge) and each section started its rows afresh
+  (seams). Every ring's rows lie on the grid through the design's origin (`grid: 0`), so sections and shapes line up.
+  A shape the trace or `fillPolygon` drops (under 1.5 mm²: an eye) is sewn from its pixels as before. `opts.trace:
+  false` sews as before (for comparing).
+- **Edge run** `TRACED.edge` 0.2 mm inside each traced shape of `TRACED.edgeFrom` 1.5 mm across or more, 1.2 mm
+  stitches, started where the fill ends: the rows' ends sit along one smooth line of thread, and the slivers where a
+  spur meets a stem are covered. The L at 76 mm: 9 hits per mm² at most.
+- **Outline round the design** (Picture tab "Outline round the design": None, White, Black; `opts.outline`): a satin
+  1.5 mm wide on the design grown by half that less 0.25 mm (the fill covers its inner edge), opened on its
+  straightest stretch, sewn last over the fill's row ends; slits under 1.4 mm (a blackletter's tips) filled in its
+  thread first. As Louisville's cap sews its L for dark fabric. L outlined at 80 mm: 20 hits per mm², 8 trims, 0
+  loose threads, pe900_check ok. Size counts the outline (the page sizes what is sewn).
+- Which closed-in white is sewn stays the page's (`Choose what is sewn`): official BYU gear sews the B's counters
+  white and leaves the gap under the cougar's belly as sweater; the person taps the gap.
+- Not yet: thin parts (BYU's 1 mm outer outline) are still the pixel path's satin columns, a little ragged; small
+  marks are not sewn as a tapered satin (the hand-made cougar eye); the preview's faint lines along row ends where
+  two sections meet are drawn, not sewn.
+
 ## Making a picture embroidery-ready (2026-11-21)
 
 The owner's patch logo (an AI picture drawn to look embroidered: thread texture, dashed "stitching", shadows, a
