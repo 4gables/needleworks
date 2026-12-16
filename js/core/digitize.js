@@ -171,7 +171,7 @@ function tracedFill(pixels, w, res, cx, cy, { angle, density, pull, edge }) {
   const shapes = ringsOf(on);
   if (!shapes.length) return null;
   const paths = [];
-  for (const rings of shapes) paths.push(...fillPolygon(rings, { angle, density, pull, grid: 0 }));
+  for (const rings of shapes) paths.push(...fillPolygon(rings, { angle, density, pull, grid: 0, lay: (m) => UNDER.add(m) }));
   if (!paths.length) return null;
   if (edge) {
     const dt = wholeDT({ w: W, h: H, data: on }), inner = on.map((v, i) => (v && dt[i] > TRACED.edge * res ? 1 : 0));

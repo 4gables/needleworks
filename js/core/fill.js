@@ -1113,11 +1113,12 @@ function curvedRows(comp, mask, res, dt, { spacing, stitch, pull, pattern = "tat
 // outlines are traced from a drawing of the file's stitches already, stair-stepped)
 // opts.stitch: the rows' stitch length (mm)
 // opts.underlay: true (an edge run and rows across), "edge" or "rows" (only that one), false (none)
+// opts.lay: a function told each underlay point (mm) of the result (not with rings or raster)
 // opts.grid (mm): rows on the lines grid + (k + 0.5) x density across them (in the shape's own coordinates), so two
 // fills whose grids agree have rows that line up: a piece with its own settings passes where the design's origin
 // puts them (studio/settings.js `fillOpts`). Without it the first row lies half a row in from the shape's edge.
 // Not with `share` (a blend's rows are spaced unevenly) nor rings.
-export function fillPolygon(poly, { angle = FILL.angle, density = ROWS.solid, res = FILL.res, inset = 0, pattern = "tatami", share = null, underlay = true, pull = FILLS.cotton.pull, raster = false, cover = 0, stitch = TATAMI.stitch, grid = null } = {}) {
+export function fillPolygon(poly, { angle = FILL.angle, density = ROWS.solid, res = FILL.res, inset = 0, pattern = "tatami", share = null, underlay = true, pull = FILLS.cotton.pull, raster = false, cover = 0, stitch = TATAMI.stitch, grid = null, lay = null } = {}) {
   const loops = Array.isArray(poly[0][0]) ? poly : [poly];
   const shape = shaped(loops, inset, res), { x0, y0, mask, labels, count, parts } = shape, paths = [];
   const toMm = (p) => p.map(([x, y]) => [x0 + (x + 0.5) / res, y0 + (y + 0.5) / res]);
@@ -1204,7 +1205,9 @@ export function fillPolygon(poly, { angle = FILL.angle, density = ROWS.solid, re
       const flat = routeFill([edge, groups[1], of(A, id, stitch, pattern)], comp, mask, res, undefined, undefined, true, 1, cell);
       if (flat.length < best.length) best = flat;
     }
-    paths.push(...best.map(toMm));
+    // (`lay`: told each underlay point as it turns into mm, for core/design.js `UNDER`: the paid build's preview)
+    const under0 = lay ? new Set([...edge.flat(), ...groups[1].flat()]) : null;
+    paths.push(...best.map((p) => (lay ? p.map((q) => { const m = toMm([q])[0]; if (under0.has(q)) lay(m); return m; }) : toMm(p))));
   }
   return paths;
 }
