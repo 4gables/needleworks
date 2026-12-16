@@ -44,11 +44,15 @@ export function letterRecipe(fabric, wt, small) {
 }
 
 // Satin borders: an edge walk 0.4 mm inside each edge, a zigzag, then the satin (Ink/Stitch's contour underlay; a
-// firm edge on felt). `edge` is the appliqué, patch and in-the-hoop border: 4 mm at 0.34, centred 0.2 mm inside the
-// line (fabric showed through and frayed past 3.6 mm at 0.4 on a real bookmark). `frame` is the plain Satin border.
+// firm edge on felt). `edge` is the appliqué, patch and in-the-hoop border: 4 mm at 0.4, centred 0.2 mm inside the
+// line (fabric showed through and frayed past 3.6 mm centred on the line on a real bookmark, 2026-11-05: the 0.2 mm
+// inset and 4 mm width cover the trimmed edge). It was 0.34 from 2026-11-06 to v53: a hole every 0.36 mm along its
+// outer edge, on stabilizer and backing only, perforated the tear-away, which tore at once on Ashley's next bookmark
+// (2026-12-16). 0.4 (a hole every 0.4 mm) is what her earlier bookmarks sewed without tearing, and the usual satin
+// spacing (Ink/Stitch's 0.4 mm peak to peak). `frame` is the plain Satin border.
 //   width, gap (same edge), pull (total), inset (of the centre line), zigzag [width, spacing]
 export const BORDERS = {
-  edge: { width: 4.0, gap: 0.34, pull: 0.3, inset: 0.2, zigzag: [3.0, 2.0] },
+  edge: { width: 4.0, gap: 0.4, pull: 0.3, inset: 0.2, zigzag: [3.0, 2.0] },
   frame: { width: 3.0, gap: 0.4, pull: 0.3, inset: 0, zigzag: [2.1, 2.0] },
 };
 

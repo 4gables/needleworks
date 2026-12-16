@@ -649,7 +649,7 @@ Limits typed in more than one place, to come from `recipes.js`: 24 hits (quality
 - `js/core/formats.js`, the golden files, the PEC box, palette 62-64, a trim on every jump: proven on Brother
   files and a real PE900.
 - Lock shape, the 5 mm loose-thread rule, `moveCost`, 24 per mm² at every offset, the 2 mm margin.
-- The 4 mm / 0.34 border with edge walk and zigzag, and staggered seams: from real sew-outs.
+- The 4 mm border with edge walk and zigzag (0.4; 0.34 tore the tear-away, 2026-12-16), and staggered seams: from real sew-outs.
 - Everything recorded as "Worse:" or decided against, unless a round brings new numbers.
 - Thread naming (swatch, the machine's name, "≈ Brand number"); clean room; no build step.
 - No art engine before a look is approved; no new test scripts.
