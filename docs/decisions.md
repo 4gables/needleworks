@@ -17,6 +17,10 @@ What was tried and rejected (don't retry without new numbers) and what is known 
   loose threads on the picture corpus. Curved rows sewn by `sewRows`' one-to-one rule (a crescent 7 parts), or with
   the direction smoothed over twice the half width (rows stop following the edges: more parts).
 
+- Sweater logos (2026-12): cutting a fill's travel runs that lie over its own finished rows (`fillOnTop`: at 2 mm it
+  added loose threads, BYU 1 -> 6, KC 0 -> 3; at 6 mm it cut nothing). Satin columns for wide strokes by raising
+  `COLUMNS.wide` to 7-9.5 mm (the L, BYU's letters): gaps and fans; such strokes want columns placed by hand.
+
 ## Open
 - Machine: does the PE900 also cut 0x20 trims of 5 mm or less (the loose-thread count assumes not)? Sew along's
   "Sewed with the wrong thread?" wording is unchecked on a PE900.

@@ -100,6 +100,63 @@ export function digitize(img, analysis, opts = {}) {
   }
 }
 
+// A mask (W x H px at res px per mm) traced to smooth rings (core/trace.js), as the design's mm: px (x, y) lies at
+// ((x + ox) / res, (y + oy) / res). Shapes, each [outline, ...holes].
+function traceRings(m, W, H, res, ox, oy, speck = TRACED.speck) {
+  const rgba = new Uint8Array(W * H * 4);
+  for (let i = 0; i < W * H; i++) if (m[i]) { rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = 110; rgba[i * 4 + 3] = 255; }
+  // (the tracer's mm: a pixel's centre at (x + 0.5) / res)
+  const t = tracePicture(rgba, W, H, 1 / res, { speck });
+  return (t.shapes || []).map((s) => s.rings.map((l) => l.map(([x, y]) => [(x * res - 0.5 + ox) / res, (y * res - 0.5 + oy) / res])));
+}
+
+// An outline round the whole design (`opts.outline`: its thread's hex), as Louisville's cap sews its red L on dark
+// fabric: a satin OUTLINE.width mm wide along the design grown by half that less OUTLINE.under (the fill's edge
+// covers the satin's inner edge), sewn last so it covers the fill's row ends; slits narrower than 2 x OUTLINE.close
+// (a blackletter's tips between strokes) are filled in its thread first, as the cap's are. The 2026-12 sweater L
+// (75 x 82 mm, 1.5 mm white) passed the checker at 15 hits per mm² and PE-DESIGN.
+export const OUTLINE = { width: 1.5, under: 0.25, close: 0.7, slit: 0.3, gap: 0.32, pull: 0.35, slitPull: 0.2, slitAngle: 135, open: 0.5, over: 1.2 };
+function outlinePaths(on0, w, h, res, cx, cy, density) {
+  const O = OUTLINE, pad = Math.ceil((O.width + O.close + 2) * res), W = w + 2 * pad, H = h + 2 * pad, S = new Uint8Array(W * H);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (on0[y * w + x]) S[(y + pad) * W + x + pad] = 1;
+  const dil = (m, r) => { const d = wholeDT({ w: W, h: H, data: m.map((v) => 1 - v) }); return m.map((v, i) => (v || d[i] <= r ? 1 : 0)); };
+  const ero = (m, r) => { const d = wholeDT({ w: W, h: H, data: m }); return m.map((v, i) => (v && d[i] > r ? 1 : 0)); };
+  const c = O.close * res, closed = ero(dil(S, c), c), slit = dil(closed.map((v, i) => (v && !S[i] ? 1 : 0)), O.slit * res).map((v, i) => (v && closed[i] ? 1 : 0));
+  const mid = ero(dil(S, (O.width / 2 - O.under) * res + c), c), paths = [];
+  const ox = -pad - cx, oy = -pad - cy;
+  for (const rings of traceRings(slit, W, H, res, ox, oy, 0.05)) paths.push(...fillPolygon(rings, { angle: O.slitAngle, density, pull: O.slitPull, grid: 0 }));
+  for (const rings of traceRings(mid, W, H, res, ox, oy)) for (const ring of rings) paths.push(...satinBand(openRing(ring, O.open, O.over), O.width, O.gap, O.pull));
+  return paths;
+}
+// A closed ring opened on its straightest stretch (least turning within 8 mm either side), run once round and `over`
+// mm past its start, at `step` mm: the satin's start and end overlap on a straight, where the join hides.
+function openRing(ring, step, over) {
+  const p = resample(ring, step, true), n = p.length, ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+  const turn = p.map((q, i) => { let t = ang(q, p[(i + 1) % n]) - ang(p[(i - 1 + n) % n], q); while (t > Math.PI) t -= 2 * Math.PI; while (t < -Math.PI) t += 2 * Math.PI; return Math.abs(t); });
+  const k = Math.round(8 / step); let best = 0, low = Infinity, sum = 0;
+  for (let j = -k; j <= k; j++) sum += turn[((j % n) + n) % n];
+  for (let i = 0; i < n; i++) { if (sum < low) { low = sum; best = i; } sum += turn[(i + k + 1) % n] - turn[(((i - k) % n) + n) % n]; }
+  const o = []; for (let j = 0; j <= n + Math.round(over / step); j++) o.push(p[(best + j) % n]);
+  return o;
+}
+// A satin band along an open line, its underlay made of its own stitch ends (so it lies under the satin at mitres and
+// tight turns too): out along one edge and back along the other, a zigzag, then the satin (mitred corners)
+function satinBand(line, width, gap, pull) {
+  const sat = satin(line, width, gap, pull, false, false, null, null, { mitre: true }), ev = [], od = [], md = [];
+  const inset = (k, mm) => { const a = sat[k], b = sat[k + 1] || sat[k - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = Math.min(0.45, mm / L); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; };
+  const thin = (pts, step) => { const o = [pts[0]]; for (const q of pts) { const l = o[o.length - 1]; if (Math.hypot(q[0] - l[0], q[1] - l[1]) >= step) o.push(q); } return o; };
+  for (let k = 0; k < sat.length - 1; k++) { (k % 2 ? od : ev).push(inset(k, 0.45)); const a = sat[k], b = sat[k + 1]; md.push([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); }
+  const paths = [];
+  if (width >= 2.2) {
+    paths.push([...thin(ev, 2.2), ...thin(od.slice().reverse(), 2.2)]);
+    const z = [], step = 2 * Math.round(1 / (gap / 2) / 2) + 1;
+    for (let k = 0; k < sat.length - 1; k += step) z.push(inset(k, Math.min(0.6, width * 0.15)));
+    paths.push(z);
+  } else { const c = thin(md, 1.8); paths.push([...c, ...c.slice().reverse()]); }
+  paths.push(sat);
+  return paths;
+}
+
 // A flat picture's fill (`build`): one shape's pixels traced to smooth rings (core/trace.js, the mask alone) and filled
 // on them (fill.js `fillPolygon`, its underlay with it), every row on the grid through the design's origin, then a run
 // TRACED.edge mm inside each ring so the rows' ends sit along one smooth line of thread (as a digitizer's edge run).
@@ -110,13 +167,7 @@ function tracedFill(pixels, w, res, cx, cy, { angle, density, pull, edge }) {
   for (const i of pixels) { const x = i % w, y = (i - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   const p = TRACED.pad, W = x1 - x0 + 1 + 2 * p, H = y1 - y0 + 1 + 2 * p, on = new Uint8Array(W * H);
   for (const i of pixels) { const x = i % w, y = (i - x) / w; on[(y - y0 + p) * W + x - x0 + p] = 1; }
-  // (mm in the crop -> the design's mm: a crop pixel's centre is at (x + 0.5) / res in the tracer's mm)
-  const ringsOf = (m) => {
-    const rgba = new Uint8Array(W * H * 4);
-    for (let i = 0; i < W * H; i++) if (m[i]) { rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = 110; rgba[i * 4 + 3] = 255; }
-    const t = tracePicture(rgba, W, H, 1 / res, { speck: TRACED.speck });
-    return (t.shapes || []).map((s) => s.rings.map((l) => l.map(([x, y]) => [(x * res - 0.5 + x0 - p - cx) / res, (y * res - 0.5 + y0 - p - cy) / res])));
-  };
+  const ringsOf = (m) => traceRings(m, W, H, res, x0 - p - cx, y0 - p - cy);
   const shapes = ringsOf(on);
   if (!shapes.length) return null;
   const paths = [];
@@ -1544,6 +1595,18 @@ function build(img, analysis, opts) {
     summary.push({ ...col, shapes: ordered.length, kinds: [...new Set(ordered.map((b) => b.kind))] });
   }
   if (!d.stitches.length) throw nothing(used, o);
+  // (an outline round the whole design, last: `outlinePaths`)
+  if (o.outline && /^#[0-9a-f]{6}$/i.test(o.outline)) {
+    const on = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) if (stitched.has(labels[i])) on[i] = 1;
+    const ol = outlinePaths(on, w, h, res, cx, cy, o.density);
+    if (ol.length) {
+      const thread = nearestBrotherThread(o.outline);
+      d.color(o.outline, thread.name);
+      for (const p of ol) d.path(noTiny(p, d.cur));
+      summary.push({ id: -3, hex: o.outline, thread, outline: true, shapes: 1, kinds: ["outline"] });
+    }
+  }
   // (eased, a satin's short stitches at a tight tip can come to 0.3 mm: dropped, as the Design tab's are)
   d.finish({ untiny: true });
   // (the labels as sewn: the paper inside a line drawing is fabric, faint lines are their colour)

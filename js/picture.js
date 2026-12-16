@@ -40,12 +40,14 @@ const DETAILS = ["all", "most"], detailsOf = (p) => (DETAILS.includes(p.details)
 // Soft shading (core/shade.js): "auto" blends only where the picture has a soft gradient; "blend" any edge softer than
 // a drawn one; "flat" none
 const SHADES = ["auto", "blend", "flat"], shadeOf = (p) => (SHADES.includes(p.shade) ? p.shade : "auto");
+// An outline round the whole design in one thread (core/digitize.js `outlinePaths`): none, white or black
+const OUTLINES = ["", "#ffffff", "#000000"], outlineOf = (p) => (OUTLINES.includes(p.outline) ? p.outline : "");
 // Fill direction: Follow the shape (each part's rows at its own angle or curving with it, core/fill.js `formOf`), else
 // the slider's one angle (docs/pictures.md: off by default)
 const followOf = (p) => (typeof p.follow === "boolean" ? p.follow : false);
 function picSettings(over = {}) {
   const p = state.pic, h = hoop(), turn = !!state.turn.picture && !square();
-  return { size: p.size, style: p.style, cross: p.cross, skip: p.skip, swap: p.swap, colors: p.colors, bg: p.bg, angle: p.angle, follow: followOf(p), density: p.density, details: detailsOf(p), shade: shadeOf(p), inside: p.inside === "none" || p.inside === "all" ? p.inside : "auto", smooth: p.smooth, areas: p.areas || [],
+  return { size: p.size, style: p.style, cross: p.cross, skip: p.skip, swap: p.swap, colors: p.colors, bg: p.bg, angle: p.angle, follow: followOf(p), density: p.density, details: detailsOf(p), shade: shadeOf(p), outline: outlineOf(p), inside: p.inside === "none" || p.inside === "all" ? p.inside : "auto", smooth: p.smooth, areas: p.areas || [],
     line: p.line, edge: p.edge, turn, hoop: turn ? { ...h, w: h.h, h: h.w } : h, palette: ownedPalette(), ...over };
 }
 // the fit each exact setting was sewn at (sewing it again gives the same file, at once)
@@ -61,7 +63,7 @@ async function sewPicture(s, wk, isStale = () => false) {
   const key = `${p.key}:${s.colors}:${s.bg}:${s.edge ? 1 : 0}:${s.smooth ?? "auto"}:${box.sx},${box.sy},${box.sw},${box.sh}`, k = LEARN / Math.max(box.sw, box.sh);
   if (p.learn?.key !== key) p.learn = { key, img: pictureImage(bitmap, box, Math.max(1, Math.round(box.sw * k)), Math.max(1, Math.round(box.sh * k))) };
   const learn = p.learn.img;
-  const opts = { colors: s.colors, scale: k, removeBackground: s.bg, fillAngle: s.angle, ...(s.follow ? { direction: "auto" } : {}), density: DENSITY[s.density] || DENSITY.standard, details: s.details, shade: s.shade, inside: s.inside, ...(s.smooth == null ? {} : { smooth: s.smooth }), skip: s.skip, ...(s.swap && Object.keys(s.swap).length ? { swap: s.swap } : {}), hoop: s.hoop, turn: s.turn, palette: s.palette, style: s.style, cross: s.cross, line: s.line || undefined, edge: s.edge || undefined };
+  const opts = { colors: s.colors, scale: k, removeBackground: s.bg, fillAngle: s.angle, ...(s.follow ? { direction: "auto" } : {}), density: DENSITY[s.density] || DENSITY.standard, details: s.details, shade: s.shade, ...(s.outline ? { outline: s.outline } : {}), inside: s.inside, ...(s.smooth == null ? {} : { smooth: s.smooth }), skip: s.skip, ...(s.swap && Object.keys(s.swap).length ? { swap: s.swap } : {}), hoop: s.hoop, turn: s.turn, palette: s.palette, style: s.style, cross: s.cross, line: s.line || undefined, edge: s.edge || undefined };
   // (the areas the person set to sewn or empty, kept as fractions of the whole picture: here of the learned copy)
   if (s.areas?.length) opts.areas = s.areas.map((a) => toCopy(a, bitmap, box));
   // (kept per colour count: the checks try other counts)
@@ -665,6 +667,11 @@ $("pic-shade").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   state.pic.shade = b.dataset.v; shadeUI(); makePicture();
 };
+const outlineUI = () => document.querySelectorAll("#pic-outline button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === outlineOf(state.pic)));
+$("pic-outline").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b || b.dataset.v === outlineOf(state.pic)) return;
+  state.pic.outline = b.dataset.v; outlineUI(); makePicture();
+};
 $("pic-shade-note").onclick = (e) => {
   const b = e.target.closest("[data-shade]"); if (!b) return;
   state.pic.shade = b.dataset.shade; shadeUI(); makePicture(); $("pic-shade").querySelector('[aria-pressed="true"]')?.focus();
@@ -679,7 +686,7 @@ $("pic-density").onclick = (e) => {
 function styleUI() {
   const s = state.pic.style;
   document.querySelectorAll("#pic-style button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.s === s));
-  $("pic-angle-row").hidden = $("pic-density-row").hidden = $("pic-details-row").hidden = $("pic-shade-row").hidden = s !== "fill"; $("pic-cross-row").hidden = s !== "cross";
+  $("pic-angle-row").hidden = $("pic-density-row").hidden = $("pic-details-row").hidden = $("pic-shade-row").hidden = $("pic-outline-row").hidden = s !== "fill"; $("pic-cross-row").hidden = s !== "cross";
   $("pic-colors-label").textContent = s === "line" ? "Colours to trace" : "Thread colours";
   $("pic-line-row").hidden = s !== "line";
   const why = state.pic.picked?.style === s ? state.pic.picked.why : "";
