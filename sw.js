@@ -11,10 +11,10 @@
 // cache.
 // (`SET`: a fingerprint of the list below, written with the hashes. It is part of the cache's name, so a release whose
 // files changed can never install into the cache the running one is serving from, version number bumped or not.)
-const SET = "44d85ab48dae";
-const CACHE = `needleworks-v52-${SET}`, SHARED = "needleworks-shared";
+const SET = "c70262c6a839";
+const CACHE = `needleworks-v53-${SET}`, SHARED = "needleworks-shared";
 const FILES = {
-  "index.html": "d2dbbdd85f292c8e88763e6a3053a53296daa90d2ddacff2d3fe30d043f70f9d",
+  "index.html": "c0dc24e5aeca6aec4010806051bca0ab8303f67eb63afbb94888d6f476fdcb95",
   "manifest.webmanifest": "82f627e1def5254866cf364a55a1c2a85e2c3dd61abeeb890829362969fcfb63",
   "css/app.css": "1c7d8c982f85243b3f2e3c6cd910a7b1601d1b2c9362adfa518f114061165938",
   "assets/icon-192.png": "19ae131e0ea47270a4cd0eefdac045f1811f7b3b25966a08d27e3c94b3262c76",
@@ -46,7 +46,7 @@ const FILES = {
   "js/core/brandcharts.js": "85f4772a2de19ab56691d984a8aad930b2c427cd34498c70f66933c6f09199be",
   "js/core/brands.js": "cb0a36b5fe3128de55654bdd350bdc86508f11fb089eb822bd73b7a26eba1c59",
   "js/core/design.js": "616cd759d665209a80236e18de9b230675db3626efb8ea08846cffbd7bb15e18",
-  "js/core/digitize.js": "78293d960a42795e238568d30720d66e1a8dadb842f9712652bb3f4d3b9b82ef",
+  "js/core/digitize.js": "d9070815e771a041fcf38b2b27c48dd6eafeb700e9f1b4a28b7467d409a16c97",
   "js/core/fonts.js": "eff92c64949a5983d3d2ae4804ff6cbf7ca1a6547998767f276c8d07b9cd26f9",
   "js/core/glyphs.js": "1aa94c2a28d8343fa6837d8f0591e325a9128063bfce81d968bf592feda6cbf3",
   "js/core/formats.js": "6c635b29d843e7eb112ad773f92f79b26ea0ad17769889104b271faa2915b76e",
@@ -54,7 +54,7 @@ const FILES = {
   "js/core/geom.js": "67e8e62be163f9e2995e1c13d18bad7fb7e82646c132545d249668112c8c0c90",
   "js/core/colour.js": "ceb89ab0511bd2c9673945b2c90f71565ffd0a934bc5b299dab1279fc9758da2",
   "js/core/density.js": "fc507b2818e7cdb700d52d88ac328a784b89ddac6f609fcc469b95c4805a237e",
-  "js/core/fill.js": "48d998b7c5188af34d929e04c4c5e28df9d9aeb462160232b64392c7ee4a54e4",
+  "js/core/fill.js": "4b484edb0abd12ed2de76a6c18a78288ecff0d3b878e2795cb5a701c5c4a7e63",
   "js/core/machines.js": "afd9fe6fc812a0b03d903fc54a374b3246ac27539c9cff7d5ea546ed9e81c135",
   "js/core/artcheck.js": "99346174e72d835c8f68fcf3ea48e781caa14b126328a6b7be804dd3d6f60aa4",
   "js/core/palette.js": "be3c5634876b2154853b75ca866eb9dbf23d94e11ea6d04f17a5e43193755403",
@@ -68,7 +68,7 @@ const FILES = {
   "js/doctor.js": "5653d26f544b9f11cd96ee2381bebae5c5c98ae74a6d78f690d70b2045820b83",
   "js/opened.js": "c0e40a9c5328d974ba46d62d25fcd49ce8308ef1b33f16ff829bef5fd225dc71",
   "js/artwords.js": "121c1065e3de5d8e0b28f0d3dffb4805439bc8b09768b90a7024c72d31bb1946",
-  "js/picture.js": "582a4d6edf9ee438d16f33ef84f50c630a4cd50e03f587c7dd563135f9c2662b",
+  "js/picture.js": "2f48d88dc40bb6e93fca5b4ffd7c98aaf5ba198355a689c2a986a064d69538ec",
   "js/threadui.js": "8ceabd64367deaaa390dd1b99ff44ae7f6ee9a461d188c77e9c35263747af525",
   "js/along.js": "d698a1613722809d84783b083521be4afb4761cbd08ee3eb338c3eb33713deab",
   "js/onitem.js": "e8f881bc81209ff19ee6a80c75afa0abb9a2f120077228d9370b5c864e054f6d",
@@ -124,7 +124,7 @@ const FILES = {
   "js/core/limits.js": "65e92548afe9e1278a38f87324de126048c83713e30c4eb6cdf66bd3dc8ced39",
   "js/core/picprep.js": "fbca1b554e9b9beda0830969ec5c44e8c4ce889fa9a541c755a6084209c53097",
   "js/core/turn.js": "6b2c99d6192fef78e95e488126776194a368a0e89b1bd48009f2123ce7394081",
-  "js/core/trace.js": "f973669092f869253fccfed1e9f5aa0b64cd782b0578d855881a38cc8585f65e",
+  "js/core/trace.js": "07373a92400a5c05618558d4429565ca4e11182d3b4aa0f2f31593d4596b612e",
   "js/core/tracesew.js": "758bd488bc07f160b4df9cce8a3ece0617882ceb5baae4f807010f7fe7f0b4af",
 };
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
