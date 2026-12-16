@@ -161,14 +161,29 @@ function satinBand(line, width, gap, pull) {
 // on them (fill.js `fillPolygon`, its underlay with it), every row on the grid through the design's origin, then a run
 // TRACED.edge mm inside each ring so the rows' ends sit along one smooth line of thread (as a digitizer's edge run).
 // Returns mm paths, or null when the trace finds nothing (the pixel rows are sewn instead).
-export const TRACED = { edge: 0.2, edgeFrom: 1.5, run: 1.2, speck: 0.4, pad: 3 };
+// (from: only a shape TRACED.from mm across or more is traced: thinner ones, a line drawing's strokes, lost their
+// narrow necks to the smoothing and to fillPolygon's 1.5 mm² parts, picture corpus line flower 71.3 -> 62.2)
+export const TRACED = { from: 2, edge: 0.2, edgeFrom: 1.5, run: 1.2, speck: 0.4, pad: 3 };
 function tracedFill(pixels, w, res, cx, cy, { angle, density, pull, edge }) {
   let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
   for (const i of pixels) { const x = i % w, y = (i - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   const p = TRACED.pad, W = x1 - x0 + 1 + 2 * p, H = y1 - y0 + 1 + 2 * p, on = new Uint8Array(W * H);
   for (const i of pixels) { const x = i % w, y = (i - x) / w; on[(y - y0 + p) * W + x - x0 + p] = 1; }
   const ringsOf = (m) => traceRings(m, W, H, res, x0 - p - cx, y0 - p - cy);
-  const shapes = ringsOf(on);
+  // (a hole's edge gets no pull: rows end on it. What fills a hole is mostly another colour's thread, sewn before or
+  // after; with the pull the rows ran 0.35 mm into a white OPEN's letters on navy and rough-edged them, corpus
+  // white_inside 89.3 -> 85.4. The holes are grown by the pull, so the rows' pull ends on the true edge)
+  const out = new Uint8Array(W * H), q = [];
+  for (let x = 0; x < W; x++) q.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y++) q.push(y * W, y * W + W - 1);
+  for (const i of q) out[i] = 1;
+  while (q.length) { const i = q.pop(), x = i % W; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !on[j] && !out[j]) { out[j] = 1; q.push(j); } }
+  let fillOn = on;
+  if (pull > 0 && on.some((v, i) => !v && !out[i])) {
+    const toHole = wholeDT({ w: W, h: H, data: on.map((v, i) => (v || out[i] ? 1 : 0)) });
+    fillOn = on.map((v, i) => (v && toHole[i] > pull * res ? 1 : 0));
+  }
+  const shapes = ringsOf(fillOn);
   if (!shapes.length) return null;
   const paths = [];
   for (const rings of shapes) paths.push(...fillPolygon(rings, { angle, density, pull, grid: 0, lay: (m) => UNDER.add(m) }));
@@ -1289,7 +1304,7 @@ function build(img, analysis, opts) {
       // Flat art (a logo): the shape traced to a smooth outline and filled on it, rows on one grid, an edge run inside
       // (`tracedFill`). From the rows read off the pixels each row ended on a pixel step (a serrated edge) and each
       // section started its rows afresh (seams); the 2026-12 sweater logos made so passed the checker and PE-DESIGN.
-      const tr = !shaded && o.trace !== false && analysis.flat >= TEXT.flat ? tracedFill(mine, w, res, cx, cy, { angle, density: o.density, pull: widthMm < 2 ? 0.05 : PICTURES.pull, edge: widthMm >= TRACED.edgeFrom }) : null;
+      const tr = !shaded && o.trace !== false && analysis.flat >= TEXT.flat && widthMm >= TRACED.from ? tracedFill(mine, w, res, cx, cy, { angle, density: o.density, pull: widthMm < 2 ? 0.05 : PICTURES.pull, edge: widthMm >= TRACED.edgeFrom }) : null;
       if (tr) {
         blocks.push({ centre, paths: tr, kind: "fill", comp: comp.id, thread: fillThread(mine.length), meant: dot(comp.id) || (mark(comp.id) && size[comp.id] < 2 * dotPx) });
         filled[comp.id] = 1; fine.traced = (fine.traced || 0) + 1;
