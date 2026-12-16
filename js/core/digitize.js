@@ -15,6 +15,7 @@ import { shading } from "./shade.js";
 import { PEC_MATCH, hexToRgb, nearestBrotherThread, pecThread, pyRound, rgbToHex } from "./threads.js";
 import { DEFAULTS, across, deltaE2000, faintLines, pixels, srgbToLab } from "./palette.js";
 import { artShapes } from "./artcheck.js";
+import { tracePicture } from "./trace.js";
 export { DEFAULTS, analyze, labelWith, learnColours, pictureInk, toPalette } from "./palette.js";
 
 export { FILL_PATTERNS, fillPolygon, routeBudget };   // (core/fill.js)
@@ -97,6 +98,41 @@ export function digitize(img, analysis, opts = {}) {
     }
     catch (e) { if (!e.overBy || tries === 3) throw e; res *= e.overBy * 1.01; }
   }
+}
+
+// A flat picture's fill (`build`): one shape's pixels traced to smooth rings (core/trace.js, the mask alone) and filled
+// on them (fill.js `fillPolygon`, its underlay with it), every row on the grid through the design's origin, then a run
+// TRACED.edge mm inside each ring so the rows' ends sit along one smooth line of thread (as a digitizer's edge run).
+// Returns mm paths, or null when the trace finds nothing (the pixel rows are sewn instead).
+export const TRACED = { edge: 0.2, edgeFrom: 1.5, run: 1.2, speck: 0.4, pad: 3 };
+function tracedFill(pixels, w, res, cx, cy, { angle, density, pull, edge }) {
+  let x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+  for (const i of pixels) { const x = i % w, y = (i - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const p = TRACED.pad, W = x1 - x0 + 1 + 2 * p, H = y1 - y0 + 1 + 2 * p, on = new Uint8Array(W * H);
+  for (const i of pixels) { const x = i % w, y = (i - x) / w; on[(y - y0 + p) * W + x - x0 + p] = 1; }
+  // (mm in the crop -> the design's mm: a crop pixel's centre is at (x + 0.5) / res in the tracer's mm)
+  const ringsOf = (m) => {
+    const rgba = new Uint8Array(W * H * 4);
+    for (let i = 0; i < W * H; i++) if (m[i]) { rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = 110; rgba[i * 4 + 3] = 255; }
+    const t = tracePicture(rgba, W, H, 1 / res, { speck: TRACED.speck });
+    return (t.shapes || []).map((s) => s.rings.map((l) => l.map(([x, y]) => [(x * res - 0.5 + x0 - p - cx) / res, (y * res - 0.5 + y0 - p - cy) / res])));
+  };
+  const shapes = ringsOf(on);
+  if (!shapes.length) return null;
+  const paths = [];
+  for (const rings of shapes) paths.push(...fillPolygon(rings, { angle, density, pull, grid: 0 }));
+  if (!paths.length) return null;
+  if (edge) {
+    const dt = wholeDT({ w: W, h: H, data: on }), inner = on.map((v, i) => (v && dt[i] > TRACED.edge * res ? 1 : 0));
+    for (const rings of ringsOf(inner)) for (const ring of rings) {
+      // (started where the needle is: the last fill row ends at the edge, so the step to it is a stitch, not a jump)
+      const at = paths.at(-1).at(-1); let k = 0, best = Infinity;
+      ring.forEach((q, j) => { const d = Math.hypot(q[0] - at[0], q[1] - at[1]); if (d < best) { best = d; k = j; } });
+      const r = [...ring.slice(k), ...ring.slice(0, k + 1)];
+      if (r.length > 2) paths.push(run(r, TRACED.run));
+    }
+  }
+  return paths;
 }
 
 // A stitch as the file holds it (0.1 mm, rounded as the writer rounds): its length, and the hole a point lands in
@@ -1199,6 +1235,15 @@ function build(img, analysis, opts) {
       // anything with width is a solid fill that matches its outline exactly
       // pull compensation widens a fill past its edge; on thin letters that closes the gaps between them
       const shaded = sh.rows(col.id, comp, mask, { spacing: o.density, stitch: 3.5, pull: widthMm < 2 ? 0.05 : PICTURES.pull });
+      // Flat art (a logo): the shape traced to a smooth outline and filled on it, rows on one grid, an edge run inside
+      // (`tracedFill`). From the rows read off the pixels each row ended on a pixel step (a serrated edge) and each
+      // section started its rows afresh (seams); the 2026-12 sweater logos made so passed the checker and PE-DESIGN.
+      const tr = !shaded && o.trace !== false && analysis.flat >= TEXT.flat ? tracedFill(mine, w, res, cx, cy, { angle, density: o.density, pull: widthMm < 2 ? 0.05 : PICTURES.pull, edge: widthMm >= TRACED.edgeFrom }) : null;
+      if (tr) {
+        blocks.push({ centre, paths: tr, kind: "fill", comp: comp.id, thread: fillThread(mine.length), meant: dot(comp.id) || (mark(comp.id) && size[comp.id] < 2 * dotPx) });
+        filled[comp.id] = 1; fine.traced = (fine.traced || 0) + 1;
+        continue;
+      }
       const under = shaded ? shaded.under : tatami(mask, comp, res, { angle: angle + 90, spacing: UNDERLAY.rows, stitch: 3, inset: 0.4, pull: 0 });
       const fill = shaded ? shaded.fill : tatami(mask, comp, res, { angle, spacing: o.density, stitch: 3.5, pull: widthMm < 2 ? 0.05 : PICTURES.pull });
       // (the underlay's points are marked as they turn into mm: core/design.js `UNDER`, the paid build's preview)
