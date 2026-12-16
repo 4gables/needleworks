@@ -407,3 +407,29 @@ export function tracePicture(rgba, W, H, mmPerPx, { k = TRACE.k, speck = TRACE.s
   }
   return { colors: pal, shapes: shapes.sort((a, b) => b.area - a.area), flat, fine: u, f, toMm };
 }
+
+// One mask (W x H, 1 = in) traced as `tracePicture` traces a colour, without learning colours: its coverage upsampled
+// (`fineAim` samples, the factor held to 2..8), the edge where it is half, smoothed and simplified, specks and small
+// holes dropped by area. For a picture's already-labelled shapes (core/digitize.js `tracedFill`): through
+// `tracePicture` a 55 mm disc took 1.2 s, nearly all of it learning the one colour. Shapes as `tracePicture`'s
+// ({ area mm², rings: [outline, ...holes] }, mm = working px x mmPerPx), largest first.
+export function traceMask(m, W, H, mmPerPx, { speck = TRACE.speck, fineAim = 1e6 } = {}) {
+  const p = TRACE.pad, pw = W + 2 * p, ph = H + 2 * p, pad = new Float32Array(pw * ph);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (m[y * W + x]) pad[(y + p) * pw + x + p] = 1;
+  const u = Math.max(2, Math.min(8, Math.floor(Math.sqrt(fineAim / (pw * ph))))), fine = upsample(pad, pw, ph, u);
+  const FW = pw * u, FH = ph * u, F = new Float32Array(FW * FH);
+  for (let i = 0; i < FW * FH; i++) F[i] = 2 * fine[i] - 1;
+  const minArea = (speck * speck) / (mmPerPx * mmPerPx), shapes = [];
+  const loops = contours(F, FW, FH).map((l) => l.map(([x, y]) => [(x + 0.5) / u - p, (y + 0.5) / u - p]))
+    .filter((l) => Math.abs(area(l)) >= minArea)
+    .map((l) => { const s = smoothLoop(l, 1 / u); return rdpLoop(s.pts, TRACE.tol); })
+    .filter((l) => l.length >= 3 && Math.abs(area(l)) >= minArea);
+  const outers = loops.filter((l) => area(l) < 0), holes = loops.filter((l) => area(l) > 0);
+  const owned = outers.map((o) => ({ o, holes: [], a: Math.abs(area(o)) }));
+  for (const hl of holes) {
+    const by = owned.filter((s) => inside(hl[0], s.o)).sort((x, y) => x.a - y.a)[0];
+    if (by) by.holes.push(hl);
+  }
+  for (const s of owned) shapes.push({ area: (s.a - s.holes.reduce((t, hl) => t + Math.abs(area(hl)), 0)) * mmPerPx * mmPerPx, rings: [s.o, ...s.holes].map((l) => l.map(([x, y]) => [x * mmPerPx, y * mmPerPx])) });
+  return shapes.sort((a, b) => b.area - a.area);
+}

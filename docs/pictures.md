@@ -627,7 +627,8 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
 Four sweater logos (BYU, KC, the Louisville L plain and outlined) were made by hand on top of the tracer for a sew-out;
 what made them clean is now the Picture tab's (`digitize.js` `tracedFill`, `outlinePaths`):
 - **Traced fills** (flat pictures, `analysis.flat` at least `TEXT.flat` 0.55, not a blend): each fill shape's pixels are
-  traced to smooth rings (core/trace.js on the shape's mask alone) and filled on them (`fillPolygon`, underlay with
+  traced to smooth rings (core/trace.js `traceMask`: the mask alone, no colours learned; through `tracePicture` a
+  55 mm disc took 1.2 s and the page's tries stalled the Picture tab) and filled on them (`fillPolygon`, underlay with
   it). Rows read off the pixels ended on a pixel step (a serrated edge) and each section started its rows afresh
   (seams). Every ring's rows lie on the grid through the design's origin (`grid: 0`), so sections and shapes line up.
   A shape the trace or `fillPolygon` drops (under 1.5 mm²: an eye) is sewn from its pixels as before. `opts.trace:

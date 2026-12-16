@@ -15,7 +15,7 @@ import { shading } from "./shade.js";
 import { PEC_MATCH, hexToRgb, nearestBrotherThread, pecThread, pyRound, rgbToHex } from "./threads.js";
 import { DEFAULTS, across, deltaE2000, faintLines, pixels, srgbToLab } from "./palette.js";
 import { artShapes } from "./artcheck.js";
-import { tracePicture } from "./trace.js";
+import { traceMask } from "./trace.js";
 export { DEFAULTS, analyze, labelWith, learnColours, pictureInk, toPalette } from "./palette.js";
 
 export { FILL_PATTERNS, fillPolygon, routeBudget };   // (core/fill.js)
@@ -103,11 +103,8 @@ export function digitize(img, analysis, opts = {}) {
 // A mask (W x H px at res px per mm) traced to smooth rings (core/trace.js), as the design's mm: px (x, y) lies at
 // ((x + ox) / res, (y + oy) / res). Shapes, each [outline, ...holes].
 function traceRings(m, W, H, res, ox, oy, speck = TRACED.speck) {
-  const rgba = new Uint8Array(W * H * 4);
-  for (let i = 0; i < W * H; i++) if (m[i]) { rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = 110; rgba[i * 4 + 3] = 255; }
   // (the tracer's mm: a pixel's centre at (x + 0.5) / res)
-  const t = tracePicture(rgba, W, H, 1 / res, { speck });
-  return (t.shapes || []).map((s) => s.rings.map((l) => l.map(([x, y]) => [(x * res - 0.5 + ox) / res, (y * res - 0.5 + oy) / res])));
+  return traceMask(m, W, H, 1 / res, { speck }).map((s) => s.rings.map((l) => l.map(([x, y]) => [(x * res - 0.5 + ox) / res, (y * res - 0.5 + oy) / res])));
 }
 
 // An outline round the whole design (`opts.outline`: its thread's hex), as Louisville's cap sews its red L on dark
