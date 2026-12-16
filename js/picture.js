@@ -667,7 +667,13 @@ $("pic-shade").onclick = (e) => {
   const b = e.target.closest("button"); if (!b) return;
   state.pic.shade = b.dataset.v; shadeUI(); makePicture();
 };
-const outlineUI = () => document.querySelectorAll("#pic-outline button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === outlineOf(state.pic)));
+// (its thread isn't one of the picture's colours, so not in Threads: the note names it; the steps come from the file)
+const OUTLINE_SAID = "An outline makes a logo stand out on a dark or busy fabric. It's sewn last, about 1.5 mm wide.";
+function outlineUI() {
+  const v = outlineOf(state.pic);
+  document.querySelectorAll("#pic-outline button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.v === v));
+  $("pic-outline-note").textContent = v ? `Sewn last, about 1.5 mm wide, in Brother ${nearestBrotherThread(v).name}: it adds one thread change.` : OUTLINE_SAID;
+}
 $("pic-outline").onclick = (e) => {
   const b = e.target.closest("button"); if (!b || b.dataset.v === outlineOf(state.pic)) return;
   state.pic.outline = b.dataset.v; outlineUI(); makePicture();
