@@ -11,8 +11,8 @@
 // cache.
 // (`SET`: a fingerprint of the list below, written with the hashes. It is part of the cache's name, so a release whose
 // files changed can never install into the cache the running one is serving from, version number bumped or not.)
-const SET = "c70262c6a839";
-const CACHE = `needleworks-v53-${SET}`, SHARED = "needleworks-shared";
+const SET = "54c0ed11e8a2";
+const CACHE = `needleworks-v54-${SET}`, SHARED = "needleworks-shared";
 const FILES = {
   "index.html": "c0dc24e5aeca6aec4010806051bca0ab8303f67eb63afbb94888d6f476fdcb95",
   "manifest.webmanifest": "82f627e1def5254866cf364a55a1c2a85e2c3dd61abeeb890829362969fcfb63",
@@ -58,7 +58,7 @@ const FILES = {
   "js/core/machines.js": "afd9fe6fc812a0b03d903fc54a374b3246ac27539c9cff7d5ea546ed9e81c135",
   "js/core/artcheck.js": "99346174e72d835c8f68fcf3ea48e781caa14b126328a6b7be804dd3d6f60aa4",
   "js/core/palette.js": "be3c5634876b2154853b75ca866eb9dbf23d94e11ea6d04f17a5e43193755403",
-  "js/core/recipes.js": "e6e3c690272684973585f0ec9f7fe96c31cac8a2c26dd9f33d534da602f07587",
+  "js/core/recipes.js": "f8e01f8ee13cedb16f2c7b9cff182f4d08aeec9ba3937f277dafd47e47f57770",
   "js/core/raster.js": "fffd64cd4bf85d96ebbc3bb69f16a76f439415d176850625ea3294e9a9a54fa6",
   "js/core/regions.js": "4e24ba2c2d89c91a51bf3952db56ff4346d73783921a877911b97e1d45ad5813",
   "js/core/shade.js": "2eb89bf74a39de6a3d403d2e9e7c356931cc25fc8e7bd2351750f40ce30b477f",
@@ -87,7 +87,7 @@ const FILES = {
   "js/studio/fabrics.js": "164cab091bcee138dbeb614844ad2592bc1b2bbf1b587f387d454b4514905475",
   "js/studio/files.js": "3c1d1c2798c1f8d7e3611d83312886ce1a0555ff9ecb773808a67275cccdedb5",
   "js/studio/lettering.js": "f5216587e7902136e13cb10b928e3e7a35359dda08c23385d20312eb219d8b51",
-  "js/studio/pieces.js": "3af5094d0667c60c619a100d0681ff92cc59759decd5865697cc9cba7f730677",
+  "js/studio/pieces.js": "bbe404aab33f17f457fb4e768dbb725185e405139b4eb94577cfd6889961aaf0",
   "js/studio/placing.js": "7c7febc418dec709f6bdb1fa6f9d30e4e7f720c672922cc4cc66bab353f43cdb",
   "js/studio/shapes.js": "b93cba0d68d3d4ba6ef497d6f984ca1912778fe01d5149d683c10f8f2d0b9257",
   "js/studio/starters.js": "e036db5d21a94a6cec9c9844bf1c26048e5242b4fcd986b793b9c4159fdf6d32",
