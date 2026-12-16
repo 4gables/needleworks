@@ -1,4 +1,4 @@
-# Measures PES files inside the PESCHECK VM (no network there: results are read off the screen). See docs/writer-changes.md, W1.
+# Measures PES files inside the win11-arm-pes VM (no network there: results are read off the screen). See docs/writer-changes.md, W1.
 # Measures PES files (ours; reads Brother's own samples in C:\bro). Dot-source, then: $R = Measure-All; queries on $R.
 $L1 = [Text.Encoding]::GetEncoding(28591)
 function U16($b,$o){ [int]$b[$o] + 256*[int]$b[$o+1] }

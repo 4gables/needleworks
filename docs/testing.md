@@ -33,14 +33,22 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
   identical letters (`chars=HHH`) is no row (dots in a line). `?inline` runs the job on the page instead of the worker,
   so what digitize.js leaves on `globalThis` while debugging can be read. Headless Chrome keeps modules per port: after
   an edit, serve on a new port. On demand; the numbers at each release are in docs/pictures.md.
-- VM check (before shipping stitch changes): UTM "PESCHECK" with the PE-DESIGN 11 trial over VNC
-  (`/Volumes/4TB_SSD/vm-pescheck/tools/vnc.py`); files in on an ISO (`hdiutil makehybrid -iso -joliet`, `cat` it over
-  `vm-pescheck/files.iso`); `vm-pescheck/tools/boxcheck2.ps1` (box == stitch minimum: "FITS n/n"), then open them
-  in PE-DESIGN. Files in without a restart: `vm-pescheck/tools/hmp.py` speaks to the running VM's QEMU monitor
-  (`eject -f <drive>`, then `drive_add 0 if=none,id=xfer,file=…/files.iso,format=raw,file.locking=off` and
+- VM check (before shipping stitch changes): `win11-arm-pes` from the VM library (`/Volumes/4TB_SSD/bulk/Machine/vm-library`,
+  its LIBRARY.md; layer `@pe-design`: PE-DESIGN 11 trial, no time limit offline, Save/Export disabled; user `setup`,
+  auto-logon). `vm start|stop win11-arm-pes` (start waits for SSH); `vm reset win11-arm-pes pe-design` for a clean slate.
+  SSH/scp as `setup` with `keys/win11-arm-pes_key` (`vm ip win11-arm-pes`): run `vm-pescheck/tools/boxcheck2.ps1` (box ==
+  stitch minimum: "FITS n/n") and gather the samples over SSH. A GUI app from SSH: `Register-ScheduledTask` with
+  `New-ScheduledTaskPrincipal -UserId setup -LogonType Interactive -RunLevel Highest`, then `Start-ScheduledTask`
+  (`schtasks /it` without highest fails "elevation required"). Screen over VNC 127.0.0.1:5905
+  (`vm-pescheck/tools/vnc.py`, 1024x768). Brother's 379 sample PES: 334 under Program Files (x86)\Brother, 45 in
+  `C:\Users\setup\Documents`, which PE-DESIGN fills at its first start (after a reset, start it once before gathering
+  C:\bro). Files in on D:, `vm-pescheck/files.iso` (`hdiutil makehybrid -iso -joliet`), a hard link of the bundle's
+  `Data/files.iso`: rewrite it with `cat new.iso > files.iso`, never `mv`/`cp`. Files in without a restart:
+  `vm-pescheck/tools/hmp.py` speaks to the running VM's QEMU monitor (port 47101; `eject -f <drive>`, then
+  `drive_add 0 if=none,id=xfer,file=…/files.iso,format=raw,file.locking=off` and
   `device_add usb-storage,drive=xfer,id=xferdev,removable=on`: a USB stick appears; `device_del xferdev` before
-  rewriting the image). QEMU, sandboxed, opens only files it was started with: reuse `files.iso` (a FAT32 image from
-  `newfs_msdos` works as well as an ISO).
+  rewriting the image). QEMU, sandboxed, opens only files it was started with: reuse `files.iso`. (The old PESCHECK
+  VM, password lost, was deleted 2026-12-15.)
 - Quit UTM after a VM check (`osascript -e 'quit app "UTM"'`; `utmctl stop` leaves the app open).
 - Headless Chrome's renderer sometimes deadlocks: at files_flow's "a starter picked while the design is the
   picture" (1 run in 4 to 7 in 8 on 2026-12-12, with UTM closed; v36/v37 hung there too, then put down to UTM). Every

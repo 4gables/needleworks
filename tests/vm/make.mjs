@@ -1,4 +1,4 @@
-// Builds the Brother diff page for the PESCHECK VM and the ISO it travels on. PE-DESIGN's trial can't save and the
+// Builds the Brother diff page for the win11-arm-pes VM and the ISO it travels on. PE-DESIGN's trial can't save and the
 // VM can't hand files back, so the comparison runs in the VM: Edge opens D:\diff\brother_diff.html (our writer and
 // tests/brother_diff_core.js inlined as one classic script, since Edge won't load ES modules from a CD), you pick
 // Brother's sample folder and it shows the verdict. Extra PES files (e.g. a batch to box-check) go in D:\pes.
