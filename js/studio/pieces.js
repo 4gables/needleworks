@@ -530,8 +530,8 @@ function lettersOn(laid, satinW, fab, xh = Infinity) {
 // (`loop`, `back`: geom.js, shared with the bookmark)
 // a tack-down: round the outline and back again
 const tack = (e) => [loop(run(e, 2.0, true)), loop(run(back(e), 2.0, true))];
-// the 4 mm satin border of appliqué, patch and in-the-hoop edges: edge walk, zigzag, satin at 0.34 (3.6 mm at 0.4 let
-// the fabric show through and fray past it on Ashley's bookmarks, 2026-11-05). Its centre is 0.2 mm inside the line,
+// the 4 mm satin border of appliqué, patch and in-the-hoop edges: edge walk, zigzag, satin (core/recipes.js BORDERS.edge:
+// 0.4; 0.34 perforated the tear-away along its outer edge, 2026-12-16). Its centre is 0.2 mm inside the line,
 // so it reaches 1.8 mm out as the 3.6 mm one did (sizes, fits and cut files unchanged: wider both ways, two key fobs
 // no longer fitted the 4x4 hoop) and 2.2 mm in, over the fabric's trimmed edge.
 const satinEdge = (e, B) => [edgeWalk(e, B.width, true), loop(zigzag(e, ...B.zigzag, true)), loop(satin(e, B.width, sd(B.gap), B.pull, true))];   // (core/recipes.js BORDERS)
@@ -630,7 +630,7 @@ function localStages(p, fab = "cotton") {
       // (what the front and back are, as the starters' tips say: the bookmark's said felt for the back, its supplies didn't)
       const pieces1 = p.quilt ? "front and back pieces and thin batting" : "front and back pieces";
       const kinds = p.quilt ? " (the front can be cut to shape with the Cutter file)" : ": cotton for the front (or a piece cut to shape with the Cutter file), felt for the back (it doesn't fray)";
-      const extras = (n) => `Tear-away stabilizer, tape and Fray Check${hang ? `, and ${n > 1 ? `${n} ribbons` : "a ribbon"} ${inchFirst(152.4)} long for the loop${n > 1 ? "s" : ""}` : ""}${eye ? `, and ${n > 1 ? `${n} ribbons` : "a ribbon"} for the hole${n > 1 ? "s" : ""}` : ""}.`;
+      const extras = (n) => `Two layers of tear-away stabilizer, hooped together (one layer can tear along the satin border), tape and Fray Check${hang ? `, and ${n > 1 ? `${n} ribbons` : "a ribbon"} ${inchFirst(152.4)} long for the loop${n > 1 ? "s" : ""}` : ""}${eye ? `, and ${n > 1 ? `${n} ribbons` : "a ribbon"} for the hole${n > 1 ? "s" : ""}` : ""}.`;
       // the last stage's words for n of them in the hoop (`gang`): "fold the ribbon in half" and "Dab Fray Check inside
       // the ribbon ring" were said once for two key fobs and two bookmarks
       const backWords = (n, all) => {
@@ -652,7 +652,7 @@ function localStages(p, fab = "cotton") {
           before: `Fabric: ${pieces1}, each ${cut(p.w, p.h)}${kinds}. ${extras(1)}`,
           // (several in the hoop, `gang`: fabric for each, or one piece over them all; the rest once. "2 of everything"
           // doubled the stabilizer, tape and Fray Check)
-          kit: (n, all, W, H) => `Fabric: ${pieces1} for each ${name}, each ${cut(p.w, p.h)}, or one of each ${cut(W, H)} to cover ${all}${kinds}. ${extras(n)} One piece of stabilizer does for ${all}.` },
+          kit: (n, all, W, H) => `Fabric: ${pieces1} for each ${name}, each ${cut(p.w, p.h)}, or one of each ${cut(W, H)} to cover ${all}${kinds}. ${extras(n)} One hooping of stabilizer does for ${all}.` },
         { color: p.color, pause: true, ...seamStage(1 / 3, (f) => tack(seamAt(edge, f))),
           you: `Lay ${p.quilt ? "the batting, then " : ""}the front fabric over the ${name} outline, right side up, ${past()}${cutPiece()}. Press Start.`, then: trimIt(`the fabric${p.quilt ? " and batting" : ""}`),
           sews: "Tacks the front fabric down.", under: true },

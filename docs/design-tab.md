@@ -47,9 +47,13 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
 - Heart: top dip filled with a 3 mm round, bottom cusp an arc of a 2.2 mm circle, the border's inside half (a satin
   can't turn a sharp inside corner: underlay poked out; 1.8 folded once the border was 4 mm). The arc's angles stay in
   -90°..270° (atan2's wrap drew it over the top: a notch at a 100 x 84 heart's point).
-- Satin border (`satinBorder`: appliqué, patch, in-the-hoop): 4 mm at 0.34, centred 0.2 mm inside the line, so it
-  reaches 1.8 mm out as the old 3.6 mm at 0.4 did (sizes and fits unchanged; wider both ways, two key fobs no longer
-  fitted 4x4) and 2.2 mm in. Ashley 2026-11-05: fabric showed through and frayed past 3.6 mm at 0.4.
+- Satin border (`satinBorder`: appliqué, patch, in-the-hoop): 4 mm at 0.4, centred 0.2 mm inside the line, so it
+  reaches 1.8 mm out as the old 3.6 mm did (sizes and fits unchanged; wider both ways, two key fobs no longer
+  fitted 4x4) and 2.2 mm in. Ashley 2026-11-05: fabric showed through and frayed past 3.6 mm centred on the line.
+  It was 0.34 from 2026-11-06 to v53: its outer edge, on stabilizer and backing only, put a hole every 0.36 mm in one
+  line (2.8 hits per mm of edge; her earlier bookmarks 2.5, the hand-made first one 1.1) and the tear-away tore along
+  it at once (Ashley 2026-12-16). Tear-away is made to tear along a line of holes: judge a border by hits per mm along
+  its outer edge (all stages), not by density per mm². In-the-hoop supplies say two layers of tear-away, hooped together.
 - Stage seams: an outline sewn in stages (in-the-hoop, appliqué frame, pouch's last stage) starts each a third
   further round (`seamAt`, `seamed`: compose doesn't `enter` them where the needle is). All three at one corner put 16
   hits in one hole and 15 beside it on bare tear-away: Ashley's first bookmark tore there. `seamStage` keeps them
