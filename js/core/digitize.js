@@ -25,8 +25,11 @@ export { FILL_PATTERNS, fillPolygon, routeBudget };   // (core/fill.js)
 import { DENSITY, LEARN, MOST, contentBox, cutPart, findParts, lostMuch, pictureImage, picturePlan, sewSized } from "./picprep.js";
 export { DENSITY, LEARN, MOST, contentBox, cutPart, findParts, lostMuch, pictureImage, picturePlan, sewSized };
 // A colour's fill reaches this far (mm) under the colours sewn after it, so thread pull can't open a gap of fabric
-// where two colours meet (digitizing guides: 0.2-0.4 mm).
-const OVERLAP = 0.35;
+// where two colours meet. Digitizing guides' 0.2-0.4 mm is for woven fabric (0.35 until v55). Ashley's BYU sweater
+// sew test, 2026-12-16, heather-grey sweatshirt knit: 0.3 mm left a line of fabric between the white fill and the navy
+// outline; 0.6 closed it with no needle trouble (rows 0.25 mm with underlay, at most 17 hits per mm²). The Picture tab
+// doesn't know the fabric, so the knit number serves all.
+const OVERLAP = 0.6;
 // Moves between parts of one colour up to this far (mm) travel under stitches still to come rather than jump
 // (10 until 2026-11: 20 took another 51 of the 12 sample pictures' 1,213 trims; 30 only 9 more)
 const TRAVEL = 20;

@@ -303,7 +303,8 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
   apart, the gaps are blends too close to them to count as faint (palette's labelling, round C5-CO). Kept: text dots on the fabric (>= 0.8 mm across, 0.6
   mmÂ², within 5 mm of their colour or another such dot) and marks >= 2 mm long, 1.5x longer than wide, within 2 mm of a
   bigger piece of their colour (apostrophes). Thin shapes (< 2 mm) 0.05 mm
-  pull, else 0.15. `OVERLAP` 0.35 mm under later colours, shape by shape (growing the raw mask merged specks);
+  pull, else 0.15. `OVERLAP` 0.6 mm under later colours, shape by shape (growing the raw mask merged specks;
+  0.35 until v55: a sweatshirt sew test, 2026-12-16, showed a line of fabric at 0.3 mm on knit and none at 0.6);
   neighbours alternate angle (+90Â°). With `direction: "auto"` (PX3; digitize.js's `form` on each part) each part takes
   its own measured angle or curved rows, the alternation kept only where its shape doesn't say (`docs/stitch-model.md`
   "Direction that follows the form"); the Picture panel offers it as Follow the shape under More settings (Filled),
