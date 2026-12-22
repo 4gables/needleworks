@@ -6,7 +6,8 @@
 # usage: sh tests/vm/run.sh [extra .pes files for D:\pes]
 set -e
 cd "$(dirname "$0")/../.."
-VM=/Volumes/4TB_SSD/bulk/Machine/vm-pescheck LIB=/Volumes/4TB_SSD/bulk/Machine/vm-library/build/vm
+export MACHINE_BULK="${MACHINE_BULK:-$HOME/Data/bulk/Machine}"   # the one root; vm-library's scripts read it too
+VM=$MACHINE_BULK/vm-pescheck LIB=$MACHINE_BULK/vm-library/build/vm
 vnc() { python3 "$VM/tools/vnc.py" "$@"; }
 node tests/vm/make.mjs "$@"
 $LIB stop win11-arm-pes 2>/dev/null || true; sleep 5
