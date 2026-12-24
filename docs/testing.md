@@ -33,7 +33,7 @@ Reference for this part of Needleworks: the rules, the reason for each (it stops
   identical letters (`chars=HHH`) is no row (dots in a line). `?inline` runs the job on the page instead of the worker,
   so what digitize.js leaves on `globalThis` while debugging can be read. Headless Chrome keeps modules per port: after
   an edit, serve on a new port. On demand; the numbers at each release are in docs/pictures.md.
-- VM check (before shipping stitch changes): `win11-arm-pes` from the VM library (`/Volumes/4TB_SSD/bulk/Machine/vm-library`,
+- VM check (before shipping stitch changes): `win11-arm-pes` from the VM library (`~/Data/bulk/Machine/vm-library`,
   its LIBRARY.md; layer `@pe-design`: PE-DESIGN 11 trial, no time limit offline, Save/Export disabled; user `setup`,
   auto-logon). `vm start|stop win11-arm-pes` (start waits for SSH); `vm reset win11-arm-pes pe-design` for a clean slate.
   SSH/scp as `setup` with `keys/win11-arm-pes_key` (`vm ip win11-arm-pes`): run `vm-pescheck/tools/boxcheck2.ps1` (box ==
